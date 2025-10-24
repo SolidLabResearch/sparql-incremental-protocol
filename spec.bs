@@ -1,0 +1,12 @@
+<pre class='metadata'>
+Title: SPARQL 1.1 Incremental Protocol
+Shortname: sparql-1-1-incremental-protocol
+Level: none
+Status: LD
+Editor: Pieter Heyvaert, Ghent University - imec http://idlab.ugent.be/, pieter.heyvaert@ugent.be
+Abstract: This specification defines the SPARQL 1.1 Incremental Protocol, which allows for the incremental processing of SPARQL queries using server sent events (SSE).
+Markup Shorthands: markdown yes, css no
+Canonical URL: _ORCHESTRATOR_CURRENT_BUILD_FULL_LINK_
+Previous Version: _ORCHESTRATOR_PREVIOUS_BUILD_FULL_LINK_
+</pre>
+
