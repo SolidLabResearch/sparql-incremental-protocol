@@ -1490,7 +1490,7 @@ Possible extra rowspan handling
 </style>
   <meta content="Bikeshed version 3f621ba99, updated Mon Jul 28 15:38:36 2025 -0700" name="generator">
   <link href="_ORCHESTRATOR_CURRENT_BUILD_FULL_LINK_" rel="canonical">
-  <meta content="53c64062d59add7faf4c29b4047a4aaef1b17dff" name="revision">
+  <meta content="ca82dac5b44b16d1f102c0951add469852e8cd1e" name="revision">
   <meta content="dark light" name="color-scheme">
 <style>/* Boilerplate: style-autolinks */
 .css.css, .property.property, .descriptor.descriptor {
@@ -2047,127 +2047,6 @@ a.self-link::before            { content: "¶"; }
 .heading > a.self-link::before { content: "§"; }
 dfn > a.self-link::before      { content: "#"; }
 </style>
-<style>/* Boilerplate: style-syntax-highlighting */
-code.highlight { padding: .1em; border-radius: .3em; }
-pre.highlight, pre > code.highlight { display: block; padding: 1em; margin: .5em 0; overflow: auto; border-radius: 0; }
-
-.highlight:not(.idl) { background: rgba(0, 0, 0, .03); }
-c-[a] { color: #990055 } /* Keyword.Declaration */
-c-[b] { color: #990055 } /* Keyword.Type */
-c-[c] { color: #708090 } /* Comment */
-c-[d] { color: #708090 } /* Comment.Multiline */
-c-[e] { color: #0077aa } /* Name.Attribute */
-c-[f] { color: #669900 } /* Name.Tag */
-c-[g] { color: #222222 } /* Name.Variable */
-c-[k] { color: #990055 } /* Keyword */
-c-[l] { color: #000000 } /* Literal */
-c-[m] { color: #000000 } /* Literal.Number */
-c-[n] { color: #0077aa } /* Name */
-c-[o] { color: #999999 } /* Operator */
-c-[p] { color: #999999 } /* Punctuation */
-c-[s] { color: #a67f59 } /* Literal.String */
-c-[t] { color: #a67f59 } /* Literal.String.Single */
-c-[u] { color: #a67f59 } /* Literal.String.Double */
-c-[cp] { color: #708090 } /* Comment.Preproc */
-c-[c1] { color: #708090 } /* Comment.Single */
-c-[cs] { color: #708090 } /* Comment.Special */
-c-[kc] { color: #990055 } /* Keyword.Constant */
-c-[kn] { color: #990055 } /* Keyword.Namespace */
-c-[kp] { color: #990055 } /* Keyword.Pseudo */
-c-[kr] { color: #990055 } /* Keyword.Reserved */
-c-[ld] { color: #000000 } /* Literal.Date */
-c-[nc] { color: #0077aa } /* Name.Class */
-c-[no] { color: #0077aa } /* Name.Constant */
-c-[nd] { color: #0077aa } /* Name.Decorator */
-c-[ni] { color: #0077aa } /* Name.Entity */
-c-[ne] { color: #0077aa } /* Name.Exception */
-c-[nf] { color: #0077aa } /* Name.Function */
-c-[nl] { color: #0077aa } /* Name.Label */
-c-[nn] { color: #0077aa } /* Name.Namespace */
-c-[py] { color: #0077aa } /* Name.Property */
-c-[ow] { color: #999999 } /* Operator.Word */
-c-[mb] { color: #000000 } /* Literal.Number.Bin */
-c-[mf] { color: #000000 } /* Literal.Number.Float */
-c-[mh] { color: #000000 } /* Literal.Number.Hex */
-c-[mi] { color: #000000 } /* Literal.Number.Integer */
-c-[mo] { color: #000000 } /* Literal.Number.Oct */
-c-[sb] { color: #a67f59 } /* Literal.String.Backtick */
-c-[sc] { color: #a67f59 } /* Literal.String.Char */
-c-[sd] { color: #a67f59 } /* Literal.String.Doc */
-c-[se] { color: #a67f59 } /* Literal.String.Escape */
-c-[sh] { color: #a67f59 } /* Literal.String.Heredoc */
-c-[si] { color: #a67f59 } /* Literal.String.Interpol */
-c-[sx] { color: #a67f59 } /* Literal.String.Other */
-c-[sr] { color: #a67f59 } /* Literal.String.Regex */
-c-[ss] { color: #a67f59 } /* Literal.String.Symbol */
-c-[vc] { color: #0077aa } /* Name.Variable.Class */
-c-[vg] { color: #0077aa } /* Name.Variable.Global */
-c-[vi] { color: #0077aa } /* Name.Variable.Instance */
-c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
-
-@media (prefers-color-scheme: dark) {
-    .highlight:not(.idl) { background: rgba(255, 255, 255, .05); }
-
-    c-[a] { color: #d33682 } /* Keyword.Declaration */
-    c-[b] { color: #d33682 } /* Keyword.Type */
-    c-[c] { color: #2aa198 } /* Comment */
-    c-[d] { color: #2aa198 } /* Comment.Multiline */
-    c-[e] { color: #268bd2 } /* Name.Attribute */
-    c-[f] { color: #b58900 } /* Name.Tag */
-    c-[g] { color: #cb4b16 } /* Name.Variable */
-    c-[k] { color: #d33682 } /* Keyword */
-    c-[l] { color: #657b83 } /* Literal */
-    c-[m] { color: #657b83 } /* Literal.Number */
-    c-[n] { color: #268bd2 } /* Name */
-    c-[o] { color: #657b83 } /* Operator */
-    c-[p] { color: #657b83 } /* Punctuation */
-    c-[s] { color: #6c71c4 } /* Literal.String */
-    c-[t] { color: #6c71c4 } /* Literal.String.Single */
-    c-[u] { color: #6c71c4 } /* Literal.String.Double */
-    c-[ch] { color: #2aa198 } /* Comment.Hashbang */
-    c-[cp] { color: #2aa198 } /* Comment.Preproc */
-    c-[cpf] { color: #2aa198 } /* Comment.PreprocFile */
-    c-[c1] { color: #2aa198 } /* Comment.Single */
-    c-[cs] { color: #2aa198 } /* Comment.Special */
-    c-[kc] { color: #d33682 } /* Keyword.Constant */
-    c-[kn] { color: #d33682 } /* Keyword.Namespace */
-    c-[kp] { color: #d33682 } /* Keyword.Pseudo */
-    c-[kr] { color: #d33682 } /* Keyword.Reserved */
-    c-[ld] { color: #657b83 } /* Literal.Date */
-    c-[nc] { color: #268bd2 } /* Name.Class */
-    c-[no] { color: #268bd2 } /* Name.Constant */
-    c-[nd] { color: #268bd2 } /* Name.Decorator */
-    c-[ni] { color: #268bd2 } /* Name.Entity */
-    c-[ne] { color: #268bd2 } /* Name.Exception */
-    c-[nf] { color: #268bd2 } /* Name.Function */
-    c-[nl] { color: #268bd2 } /* Name.Label */
-    c-[nn] { color: #268bd2 } /* Name.Namespace */
-    c-[py] { color: #268bd2 } /* Name.Property */
-    c-[ow] { color: #657b83 } /* Operator.Word */
-    c-[mb] { color: #657b83 } /* Literal.Number.Bin */
-    c-[mf] { color: #657b83 } /* Literal.Number.Float */
-    c-[mh] { color: #657b83 } /* Literal.Number.Hex */
-    c-[mi] { color: #657b83 } /* Literal.Number.Integer */
-    c-[mo] { color: #657b83 } /* Literal.Number.Oct */
-    c-[sa] { color: #6c71c4 } /* Literal.String.Affix */
-    c-[sb] { color: #6c71c4 } /* Literal.String.Backtick */
-    c-[sc] { color: #6c71c4 } /* Literal.String.Char */
-    c-[dl] { color: #6c71c4 } /* Literal.String.Delimiter */
-    c-[sd] { color: #6c71c4 } /* Literal.String.Doc */
-    c-[se] { color: #6c71c4 } /* Literal.String.Escape */
-    c-[sh] { color: #6c71c4 } /* Literal.String.Heredoc */
-    c-[si] { color: #6c71c4 } /* Literal.String.Interpol */
-    c-[sx] { color: #6c71c4 } /* Literal.String.Other */
-    c-[sr] { color: #6c71c4 } /* Literal.String.Regex */
-    c-[ss] { color: #6c71c4 } /* Literal.String.Symbol */
-    c-[fm] { color: #268bd2 } /* Name.Function.Magic */
-    c-[vc] { color: #cb4b16 } /* Name.Variable.Class */
-    c-[vg] { color: #cb4b16 } /* Name.Variable.Global */
-    c-[vi] { color: #cb4b16 } /* Name.Variable.Instance */
-    c-[vm] { color: #cb4b16 } /* Name.Variable.Magic */
-    c-[il] { color: #657b83 } /* Literal.Number.Integer.Long */
-}
-</style>
  <body class="h-entry">
   <div class="head">
    <p data-fill-with="logo"><a class="logo" href="https://knows.idlab.ugent.be/">
@@ -2176,13 +2055,14 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
 </p>
    <h1 class="p-name no-ref" id="title">SPARQL 1.1 Incremental Protocol</h1>
    <h2 class="no-num no-toc no-ref heading settled" id="profile-and-date"><span class="content">Living Document,
-    <time class="dt-updated" datetime="2025-11-19">19 November 2025</time></span></h2>
+    <time class="dt-updated" datetime="2025-11-24">24 November 2025</time></span></h2>
    <div data-fill-with="spec-metadata">
     <dl>
      <dt>Previous Versions:
      <dd><a href="_ORCHESTRATOR_PREVIOUS_BUILD_FULL_LINK_" rel="prev">_ORCHESTRATOR_PREVIOUS_BUILD_FULL_LINK_</a>
      <dt>Issue Tracking:
      <dd><a href="https://github.com/SolidLabResearch/sparql-incremental-protocol/issues/">GitHub</a>
+     <dd><a href="#issues-index">Inline In Spec</a>
      <dt class="editor">Editor:
      <dd class="editor p-author h-card vcard"><a class="p-name fn u-email email" href="mailto:maarten.vandenbrande@ugent.be">Maarten Vandenbrande</a> (<a class="p-org org" href="http://idlab.ugent.be/">Ghent University - imec</a>)
     </dl>
@@ -2191,7 +2071,7 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
    <p class="copyright" data-fill-with="copyright"><a href="http://creativecommons.org/publicdomain/zero/1.0/" rel="license"><img alt="CC0" height="15" src="https://licensebuttons.net/p/zero/1.0/80x15.png" width="80"></a>
 To the extent possible under law, the editors have waived all copyright
 and related or neighboring rights to this work.
-In addition, as of 19 November 2025,
+In addition, as of 24 November 2025,
 the editors have made this specification available under the
 <a href="https://www.openwebfoundation.org/the-agreements/the-owf-1-0-agreements-granted-claims/owfa-1-0" rel="license">Open Web Foundation Agreement Version 1.0</a>,
 which is available at https://www.openwebfoundation.org/the-agreements/the-owf-1-0-agreements-granted-claims/owfa-1-0.
@@ -2207,29 +2087,56 @@ Parts of this work may be from another specification document.  If so, those par
   <nav data-fill-with="table-of-contents" id="toc">
    <h2 class="no-num no-toc no-ref" id="contents">Table of Contents</h2>
    <ol class="toc" role="directory">
-    <li><a href="#intro"><span class="secno">1</span> <span class="content">Introduction</span></a>
-    <li><a href="#conformance-section"><span class="secno">2</span> <span class="content">Conformance</span></a>
-    <li><a href="#terminology"><span class="secno">3</span> <span class="content">Terminology</span></a>
     <li>
-     <a href="#media-types"><span class="secno">4</span> <span class="content">Media Types and Negotiation</span></a>
+     <a href="#intro"><span class="secno">1</span> <span class="content">Introduction</span></a>
      <ol class="toc">
-      <li><a href="#sse-selection"><span class="secno">4.1</span> <span class="content">Selecting SSE vs normal SPARQL results</span></a>
-      <li><a href="#serialization-selection"><span class="secno">4.2</span> <span class="content">Selecting the internal SPARQL results serialization</span></a>
+      <li><a href="#terminology"><span class="secno">1.1</span> <span class="content">Terminology</span></a>
      </ol>
     <li>
-     <a href="#sse-binding"><span class="secno">5</span> <span class="content">SSE Result Stream Binding</span></a>
+     <a href="#protocol"><span class="secno">2</span> <span class="content">SPARQL Incremental Protocol</span></a>
      <ol class="toc">
-      <li><a href="#serialization-param"><span class="secno">5.1</span> <span class="content">Serialization Parameter</span></a>
-      <li><a href="#get-example"><span class="secno">5.2</span> <span class="content">GET example</span></a>
-      <li><a href="#post-example"><span class="secno">5.3</span> <span class="content">POST example (URL-encoded)</span></a>
-      <li><a href="#sse-binding-overview"><span class="secno">5.4</span> <span class="content">Overview</span></a>
-      <li><a href="#initial-event-payload"><span class="secno">5.5</span> <span class="content">Initial event</span></a>
-      <li><a href="#update-event-payload"><span class="secno">5.6</span> <span class="content">Update event</span></a>
-      <li><a href="#uptodate-event-payload"><span class="secno">5.7</span> <span class="content">Up-to-date event</span></a>
+      <li><a href="#content-negotiation"><span class="secno">2.1</span> <span class="content">Content Negotiation</span></a>
+      <li><a href="#events-semantics"><span class="secno">2.2</span> <span class="content">Events Semantics</span></a>
       <li>
-       <a href="#event-structure"><span class="secno">5.8</span> <span class="content">Event Structure</span></a>
+       <a href="#events-json"><span class="secno">2.3</span> <span class="content">Events JSON</span></a>
        <ol class="toc">
-        <li><a href="#event-types"><span class="secno">5.8.1</span> <span class="content">Event types {#event-types}</span></a>
+        <li><a href="#json-initial"><span class="secno">2.3.1</span> <span class="content"><code>initial</code> Event</span></a>
+        <li><a href="#json-processing"><span class="secno">2.3.2</span> <span class="content"><code>processing</code> Event</span></a>
+        <li><a href="#json-update"><span class="secno">2.3.3</span> <span class="content"><code>update</code> Event</span></a>
+        <li><a href="#json-up-to-date"><span class="secno">2.3.4</span> <span class="content"><code>up-to-date</code> Event</span></a>
+        <li><a href="#json-error"><span class="secno">2.3.5</span> <span class="content"><code>error</code> Event</span></a>
+       </ol>
+      <li>
+       <a href="#events-xml"><span class="secno">2.4</span> <span class="content">Events XML</span></a>
+       <ol class="toc">
+        <li><a href="#xml-initial"><span class="secno">2.4.1</span> <span class="content"><code>initial</code> Event</span></a>
+        <li><a href="#xml-processing"><span class="secno">2.4.2</span> <span class="content"><code>processing</code> Event</span></a>
+        <li><a href="#xml-update"><span class="secno">2.4.3</span> <span class="content"><code>update</code> Event</span></a>
+        <li><a href="#xml-up-to-date"><span class="secno">2.4.4</span> <span class="content"><code>up-to-date</code> Event</span></a>
+        <li><a href="#xml-error"><span class="secno">2.4.5</span> <span class="content"><code>error</code> Event</span></a>
+       </ol>
+      <li>
+       <a href="#events-csv-tsv"><span class="secno">2.5</span> <span class="content">Events CSV and TSV</span></a>
+       <ol class="toc">
+        <li><a href="#csv-tsv-initial"><span class="secno">2.5.1</span> <span class="content"><code>initial</code> Event</span></a>
+        <li><a href="#csv-tsv-processing"><span class="secno">2.5.2</span> <span class="content"><code>processing</code> Event</span></a>
+        <li><a href="#csv-tsv-update"><span class="secno">2.5.3</span> <span class="content"><code>update</code> Event</span></a>
+        <li><a href="#csv-tsv-up-to-date"><span class="secno">2.5.4</span> <span class="content"><code>up-to-date</code> Event</span></a>
+        <li><a href="#csv-tsv-error"><span class="secno">2.5.5</span> <span class="content"><code>error</code> Event</span></a>
+       </ol>
+      <li>
+       <a href="#events-rdf"><span class="secno">2.6</span> <span class="content">Events RDF</span></a>
+       <ol class="toc">
+        <li><a href="#rdf-initial"><span class="secno">2.6.1</span> <span class="content"><code>initial</code> Event</span></a>
+        <li><a href="#rdf-processing"><span class="secno">2.6.2</span> <span class="content"><code>processing</code> Event</span></a>
+        <li>
+         <a href="#rdf-update"><span class="secno">2.6.3</span> <span class="content"><code>update</code> Event</span></a>
+         <ol class="toc">
+          <li><a href="#rdf-update-dataset"><span class="secno">2.6.3.1</span> <span class="content">Dataset Formats (TriG, N-Quads, JSON-LD)</span></a>
+          <li><a href="#rdf-update-triples"><span class="secno">2.6.3.2</span> <span class="content">Triple Formats (Turtle, N-Triples, RDF/XML)</span></a>
+         </ol>
+        <li><a href="#rdf-up-to-date"><span class="secno">2.6.4</span> <span class="content"><code>up-to-date</code> Event</span></a>
+        <li><a href="#rdf-error"><span class="secno">2.6.5</span> <span class="content"><code>error</code> Event</span></a>
        </ol>
      </ol>
     <li><a href="#conformance"><span class="secno"></span> <span class="content">
@@ -2244,353 +2151,426 @@ Parts of this work may be from another specification document.  If so, those par
      <a href="#references"><span class="secno"></span> <span class="content">References</span></a>
      <ol class="toc">
       <li><a href="#normative"><span class="secno"></span> <span class="content">Normative References</span></a>
-      <li><a href="#informative"><span class="secno"></span> <span class="content">Informative References</span></a>
      </ol>
+    <li><a href="#issues-index"><span class="secno"></span> <span class="content">Issues Index</span></a>
    </ol>
   </nav>
   <main>
    <h2 class="heading settled" data-level="1" id="intro"><span class="secno">1. </span><span class="content">Introduction</span><a class="self-link" href="#intro"></a></h2>
    
-The <a data-link-type="dfn" href="https://www.w3.org/TR/sparql11-protocol/#sparql-protocol" id="ref-for-sparql-protocol">SPARQL Protocol</a> defines how clients issue SPARQL queries and receive results over HTTP. In its standard form, each query produces a single response containing the complete result set, serialized using formats such as <a data-link-type="dfn" href="https://www.w3.org/TR/sparql11-results-json/#sparql-results-json" id="ref-for-sparql-results-json">SPARQL Results JSON</a> or SPARQL Results XML.
+The <a data-link-type="dfn" href="https://www.w3.org/TR/sparql11-protocol/#sparql-protocol" id="ref-for-sparql-protocol">SPARQL Protocol</a> defines how clients issue SPARQL queries and receive results over HTTP.
+In its standard form, each query produces a single response containing the complete result set, serialized using formats such as <a data-link-type="dfn" href="https://www.w3.org/TR/sparql11-results-json/#sparql-results-json" id="ref-for-sparql-results-json">SPARQL Results JSON</a> or <a data-link-type="dfn" href="https://www.w3.org/TR/sparql11-results-xml/#sparql-results-xml" id="ref-for-sparql-results-xml">SPARQL Results XML</a>.
 
 
    <p>For applications that maintain long-lived queries over changing data — such as incremental view maintenance (IVM) engines, live dashboards, and stream processors — repeatedly reissuing queries and re-fetching full results is inefficient and adds latency.</p>
-   <p>This specification defines an extension to the <a data-link-type="dfn" href="https://www.w3.org/TR/sparql11-protocol/#sparql-protocol" id="ref-for-sparql-protocol①">SPARQL Protocol</a> that allows a <a data-link-type="dfn" href="https://www.w3.org/TR/sparql11-protocol/#sparql-protocol-service" id="ref-for-sparql-protocol-service">SPARQL Protocol service</a> to deliver results as a <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/#server-sent-events" id="ref-for-server-sent-events">server-sent events</a> <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/#event-stream" id="ref-for-event-stream">event stream</a>. Instead of returning a single result document, the service emits:</p>
+   <p>This specification defines an extension to the <a data-link-type="dfn" href="https://www.w3.org/TR/sparql11-protocol/#sparql-protocol" id="ref-for-sparql-protocol①">SPARQL Protocol</a> that allows a <a data-link-type="dfn" href="https://www.w3.org/TR/sparql11-protocol/#sparql-protocol-service" id="ref-for-sparql-protocol-service">SPARQL Protocol service</a> to deliver results as a <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/#server-sent-events" id="ref-for-server-sent-events">server-sent events</a> <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/#event-stream" id="ref-for-event-stream">event stream</a>.
+Instead of returning a single result document, the service emits:</p>
    <ul>
     <li data-md>
-     <p>an <code>initial</code> event containing a complete result set;</p>
+     <p>an <code>initial</code> event containing a complete result set.</p>
     <li data-md>
-     <p>zero or more <code>update</code> events conveying incremental additions and deletions; and</p>
+     <p>zero or more <code>processing</code> event indicating that the service is working on new changes.</p>
+    <li data-md>
+     <p>zero or more <code>update</code> events conveying incremental additions and deletions.</p>
     <li data-md>
      <p>one or more <code>up-to-date</code> events indicating that, at the moment of emission, the service has processed all known changes for the query.</p>
+    <li data-md>
+     <p>zero or one <code>error</code> event indicating that an error has occurred, after which no further events will be sent.</p>
    </ul>
-   <p>This extension is designed to:</p>
-   <ul>
-    <li data-md>
-     <p>integrate cleanly with the existing SPARQL 1.1 Protocol;</p>
-    <li data-md>
-     <p>be compatible with the <code>EventSource</code> API in JavaScript;</p>
-    <li data-md>
-     <p>support both stateless query services and stateful IVM engines; and</p>
-    <li data-md>
-     <p>allow (optional) checksums for end-to-end consistency checking.</p>
-   </ul>
-   <p>This version of the specification normatively defines JSON-based SSE result streams. Other serializations, such as XML-based SSE result streams, are out of scope for this version and may be defined by future specifications.</p>
-   <h2 class="heading settled" data-level="2" id="conformance-section"><span class="secno">2. </span><span class="content">Conformance</span><a class="self-link" href="#conformance-section"></a></h2>
-   <p>This specification defines the following classes of products:</p>
-   <ul>
-    <li data-md>
-     <p><strong>SSE IVM SPARQL services</strong> (or simply “services”): HTTP services that implement the SPARQL Protocol and the SSE extensions defined in this specification.</p>
-    <li data-md>
-     <p><strong>SSE IVM SPARQL clients</strong> (or simply “clients”): HTTP clients that request and consume SSE result streams as defined in this specification.</p>
-   </ul>
-   <p>The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHOULD”, “SHOULD NOT”, and “MAY” in this document are to be interpreted as described in BCP 14 (RFC 2119 and RFC 8174) when, and only when, they appear in all capitals.</p>
-   <h2 class="heading settled" data-level="3" id="terminology"><span class="secno">3. </span><span class="content">Terminology</span><a class="self-link" href="#terminology"></a></h2>
-   <p>This specification uses the terminology of <a data-link-type="biblio" href="#biblio-sparql11-query" title="SPARQL 1.1 Query Language">[SPARQL11-QUERY]</a>, <a data-link-type="biblio" href="#biblio-sparql11-protocol" title="SPARQL 1.1 Protocol">[SPARQL11-PROTOCOL]</a>, and <a data-link-type="biblio" href="#biblio-sparql11-results-json" title="SPARQL 1.1 Query Results JSON Format">[SPARQL11-RESULTS-JSON]</a>. In particular:</p>
-   <ul>
-    <li data-md>
-     <p>A <em>solution sequence</em> is as defined by <a data-link-type="biblio" href="#biblio-sparql11-query" title="SPARQL 1.1 Query Language">[SPARQL11-QUERY]</a>.</p>
-    <li data-md>
-     <p><em>SPARQL query</em>, <em>SPARQL Protocol service</em>, and related HTTP concepts are as defined by <a data-link-type="biblio" href="#biblio-sparql11-protocol" title="SPARQL 1.1 Protocol">[SPARQL11-PROTOCOL]</a>.</p>
-    <li data-md>
-     <p><em>SPARQL Results JSON</em> is as defined by <a data-link-type="biblio" href="#biblio-sparql11-results-json" title="SPARQL 1.1 Query Results JSON Format">[SPARQL11-RESULTS-JSON]</a>.</p>
-   </ul>
-   <p>In addition, this document uses the following terms:</p>
-   <dl class="terminology">
-    <dt><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="sse-result-stream">SSE result stream</dfn>
-    <dd>A <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/#server-sent-events" id="ref-for-server-sent-events①">server-sent events</a> <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/#event-stream" id="ref-for-event-stream①">event stream</a> whose events encode SPARQL query results according to this specification.
-    <dt><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="initial-event">Initial event</dfn>
-    <dd>An SSE event named <code>initial</code> that contains a complete SPARQL result set for a query.
-    <dt><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="update-event">Update event</dfn>
-    <dd>An SSE event named <code>update</code> that contains incremental additions and deletions to the query’s solution sequence, relative to previously delivered events.
-    <dt><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="up-to-date-event">Up-to-date event</dfn>
-    <dd>An SSE event named <code>up-to-date</code> that indicates that, at the time of emission, the service has processed all known changes affecting the query result.
-    <dt><dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="checksum">Checksum</dfn>
-    <dd>An opaque string value that identifies a particular state of a query result set. Equality of checksums indicates that the corresponding result sets are equal. The checksum algorithm is intentionally unspecified in this version.
-   </dl>
-   <h2 class="heading settled" data-level="4" id="media-types"><span class="secno">4. </span><span class="content">Media Types and Negotiation</span><a class="self-link" href="#media-types"></a></h2>
-   <p>SSE result streams are carried over HTTP using the <code>text/event-stream</code> media type
-defined by <a data-link-type="biblio" href="#biblio-html" title="HTML Standard">[HTML]</a>. For compatibility with the JavaScript <code>EventSource</code> API,
-SSE IVM SPARQL services MUST set:</p>
-   <ul>
-    <li data-md>
-     <p><code>Content-Type: text/event-stream; charset=utf-8</code></p>
-    <li data-md>
-     <p><code>Cache-Control: no-cache</code></p>
-    <li data-md>
-     <p><code>Connection: keep-alive</code> (for HTTP/1.1)</p>
-   </ul>
-   <h3 class="heading settled" data-level="4.1" id="sse-selection"><span class="secno">4.1. </span><span class="content">Selecting SSE vs normal SPARQL results</span><a class="self-link" href="#sse-selection"></a></h3>
-   <p>Clients select SSE delivery using HTTP content negotiation:</p>
-   <ul>
-    <li data-md>
-     <p>If the <code>Accept</code> header includes <code>text/event-stream</code>, the service MAY return
-    an SSE result stream.</p>
-    <li data-md>
-     <p>If the service does not support SSE, it MUST ignore <code>text/event-stream</code>
-    and return a normal SPARQL results document using the rules of
-    <a data-link-type="biblio" href="#biblio-sparql11-protocol" title="SPARQL 1.1 Protocol">[SPARQL11-PROTOCOL]</a>.</p>
-   </ul>
-   <p>The <code>Content-Type</code> of an SSE response is always <strong>exactly</strong>:</p>
-<pre>text/event-stream
-</pre>
-   <p>No additional suffixes or variants (such as
-<code>text/event-stream+sparql-results+json</code>) are valid or permitted.</p>
-   <h3 class="heading settled" data-level="4.2" id="serialization-selection"><span class="secno">4.2. </span><span class="content">Selecting the internal SPARQL results serialization</span><a class="self-link" href="#serialization-selection"></a></h3>
-   <p>Because SSE only defines one legal outer media type, the serialization used
-<em>inside</em> SSE <code>data:</code> payloads is negotiated using a <strong>query parameter</strong>:</p>
-   <p>serialization = json | xml</p>
-   <p>Defined as follows:</p>
-   <ul>
-    <li data-md>
-     <p>If <code>serialization=json</code>, the service MUST encode event payloads in JSON.</p>
-    <li data-md>
-     <p>If <code>serialization=xml</code>, the service MUST encode event payloads in SPARQL
-    Results XML.</p>
-    <li data-md>
-     <p>If <code>serialization</code> is omitted, the default is <code>json</code>.</p>
-   </ul>
-   <p>If a client specifies a value that the server does not support:</p>
-   <ul>
-    <li data-md>
-     <p>The server SHOULD return <code>406 Not Acceptable</code>.</p>
-   </ul>
-   <p>The serialization parameter applies equally to <code>GET</code> and <code>POST</code> SPARQL queries.</p>
-   <h2 class="heading settled" data-level="5" id="sse-binding"><span class="secno">5. </span><span class="content">SSE Result Stream Binding</span><a class="self-link" href="#sse-binding"></a></h2>
-   <p>This section defines how a SPARQL Protocol service delivers query results over a Server-Sent Events (SSE) result stream. The stream consists of the following event types (defined in detail below):</p>
-   <ul>
-    <li data-md>
-     <p>initial — a complete result set for the query (see § <a href="#initial-event-payload">Initial event</a>).</p>
-    <li data-md>
-     <p>update — incremental additions and deletions relative to the previous state (see § <a href="#update-event-payload">Update event</a>).</p>
-    <li data-md>
-     <p>up-to-date — a signal that all known committed changes have been reflected (see § <a href="#uptodate-event-payload">Up-to-date event</a>).</p>
-   </ul>
-   <h3 class="heading settled" data-level="5.1" id="serialization-param"><span class="secno">5.1. </span><span class="content">Serialization Parameter</span><a class="self-link" href="#serialization-param"></a></h3>
-   <p>An SSE IVM SPARQL service MUST support a <code>serialization</code> query parameter
-on SPARQL <code>GET</code> requests and on the request-body-encoded parameters of
-SPARQL <code>POST</code> requests.</p>
-   <p>The parameter is defined as:</p>
-   <p>serialization = json | xml</p>
-   <p>Semantics:</p>
-   <ul>
-    <li data-md>
-     <p>Determines the syntax used inside SSE event payloads.</p>
-    <li data-md>
-     <p>Does <strong>not</strong> affect the HTTP <code>Content-Type</code>, which remains
-    <code>text/event-stream</code>.</p>
-    <li data-md>
-     <p>Applies uniformly to the payloads of all events (<code>initial</code>, <code>update</code>,
-    and <code>up-to-date</code>).</p>
-   </ul>
-   <h3 class="heading settled" data-level="5.2" id="get-example"><span class="secno">5.2. </span><span class="content">GET example</span><a class="self-link" href="#get-example"></a></h3>
-<pre class="language-http highlight">GET /sparql?query=SELECT+...&amp;serialization=xml
-Accept: text/event-stream
-</pre>
-   <h3 class="heading settled" data-level="5.3" id="post-example"><span class="secno">5.3. </span><span class="content">POST example (URL-encoded)</span><a class="self-link" href="#post-example"></a></h3>
-<pre class="language-http highlight">POST /sparql
-Content-Type: application/x-www-form-urlencoded
-Accept: text/event-stream
+   <p>This version of the specification normatively defines JSON-based and XML-based serializations over SSE result streams.</p>
+   <h3 class="heading settled" data-level="1.1" id="terminology"><span class="secno">1.1. </span><span class="content">Terminology</span><a class="self-link" href="#terminology"></a></h3>
+   
+We use the terms specified in the <a data-link-type="dfn" href="https://www.w3.org/TR/sparql11-protocol/#sparql-protocol" id="ref-for-sparql-protocol②">SPARQL Protocol</a> and <a data-link-type="dfn" href="https://www.w3.org/TR/sparql11-query/#sparql-query" id="ref-for-sparql-query">SPARQL Query</a> specifications. and additionally define:
 
-query=SELECT+...&amp;serialization=json
-</pre>
-   <p>If omitted, the default value is:</p>
-   <p>serialization=json</p>
-   <h3 class="heading settled" data-level="5.4" id="sse-binding-overview"><span class="secno">5.4. </span><span class="content">Overview</span><a class="self-link" href="#sse-binding-overview"></a></h3>
-   <p>An SSE IVM SPARQL service extends the <a data-link-type="dfn" href="https://www.w3.org/TR/sparql11-protocol/#sparql-protocol" id="ref-for-sparql-protocol②">SPARQL Protocol</a> as follows:</p>
    <ul>
     <li data-md>
-     <p>The query is issued using the existing HTTP methods and parameters defined in <a data-link-type="biblio" href="#biblio-sparql11-protocol" title="SPARQL 1.1 Protocol">[SPARQL11-PROTOCOL]</a> (e.g., HTTP <code>GET</code> with <code>query</code> parameter or HTTP <code>POST</code> with body).</p>
-    <li data-md>
-     <p>The client uses the <code>Accept</code> header to request an SSE result stream, as described in § <a href="#media-types">Media Types and Negotiation</a>.</p>
-    <li data-md>
-     <p>If the service elects to deliver results as an SSE result stream, it responds with:</p>
-    <li data-md>
-     <p>HTTP status <code>200 OK</code>;</p>
-    <li data-md>
-     <p>headers including <code>Content-Type: text/event-stream</code>; and</p>
-    <li data-md>
-     <p>a body that is a <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/#server-sent-events" id="ref-for-server-sent-events②">server-sent events</a> <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/#event-stream" id="ref-for-event-stream②">event stream</a>.</p>
+     <p><strong>Incremental SPARQL Query</strong>: A SPARQL query that is intended to be maintained incrementally over time as the underlying data changes.</p>
    </ul>
-   <p>Within that stream:</p>
-   <ul>
+   <h2 class="heading settled" data-level="2" id="protocol"><span class="secno">2. </span><span class="content">SPARQL Incremental Protocol</span><a class="self-link" href="#protocol"></a></h2>
+   
+This sparql protocol only changes two aspects of the SPARQL Protocol:
+
+   <ol>
     <li data-md>
-     <p>Exactly one <code>initial</code> event MUST be sent, conveying a complete result set.</p>
+     <p>Content negotiation to select the SSE-based incremental result format.</p>
     <li data-md>
-     <p>Zero or more <code>update</code> events MAY be sent, each conveying incremental additions and deletions.</p>
-    <li data-md>
-     <p>One or more <code>up-to-date</code> events MUST be sent at moments when the result is known to be current with respect to all changes processed so far.</p>
-   </ul>
-   <p>The stream continues until either:</p>
-   <ul>
-    <li data-md>
-     <p>the client closes the connection; or</p>
-    <li data-md>
-     <p>the service unilaterally terminates the stream (for example, due to resource limits or administrative reasons).</p>
-   </ul>
-   <p>Clients MUST be prepared for the stream to terminate at any time, and MUST handle partial result histories gracefully.</p>
-   <h3 class="heading settled" data-level="5.5" id="initial-event-payload"><span class="secno">5.5. </span><span class="content">Initial event</span><a class="self-link" href="#initial-event-payload"></a></h3>
-   <p>For SSE streams, the payload of an <code>initial</code> event MUST be a complete SPARQL
-result set encoded using the format selected by the <code>serialization</code> parameter.
-The default is SPARQL Results JSON.</p>
-   <p>Example (abbreviated):</p>
-   <p>event: initial
+     <p>The body of the success response format itself, which is now a stream of SSE events.</p>
+   </ol>
+   <h3 class="heading settled" data-level="2.1" id="content-negotiation"><span class="secno">2.1. </span><span class="content">Content Negotiation</span><a class="self-link" href="#content-negotiation"></a></h3>
+   
+To request incremental results over SSE, the client MUST include the <code>text/event-stream</code> media type in the <code>Accept</code> header as per the requirements for <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/#server-sent-events" id="ref-for-server-sent-events①">server-sent events</a> in <a data-link-type="biblio" href="#biblio-html" title="HTML Standard">[HTML]</a>.
+By default, the the server MUST respond with the JSON-based serialization (see <a href="#events-json">§ 2.3 Events JSON</a>).
+This is to have the best compatibility with the EventSource API in web browsers, where JSON is the most commonly supported format.
+To support other serializations, the client MAY add the <code>Accept</code> header string to a <code>accept</code> HTTP query string parameter of the request.
+In case of a URL-encoded POST requests, the <code>accept</code> parameter MUST be included in the body of the request.
+This parameter is <strong>not</strong> part of HTTP content negotiation; it is interpreted exclusively by SPARQL 1.1 Incremental Protocol services.
+
+
+   <h3 class="heading settled" data-level="2.2" id="events-semantics"><span class="secno">2.2. </span><span class="content">Events Semantics</span><a class="self-link" href="#events-semantics"></a></h3>
+   
+The SSE event stream consists of the following event types. The <code>event</code> field of the Server-Sent Event MUST be one of these values.
+
+
+   <dl>
+    <dt data-md><dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="initial">initial</dfn>
+    <dd data-md>
+     <p>This event conveys the initial state of the query results.
+It MUST be the first event emitted by the server upon successfully establishing the stream.
+The data payload contains the complete result set, serialized according to the negotiated format.</p>
+    <dt data-md><dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="processing">processing</dfn>
+    <dd data-md>
+     <p>This event indicates that the server is processing updates to the underlying data.
+It serves as a heartbeat or progress indicator.
+The payload MAY contain a timestamp representing the latest data change being processed.
+This event does not guarantee that an <code>update</code> event will follow (e.g., if the processed changes do not affect the query result).</p>
+    <dt data-md><dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="update">update</dfn>
+    <dd data-md>
+     <p>This event conveys incremental changes to the query results since the last <code>initial</code> or <code>update</code> event.
+The payload describes a set of additions and/or removals to the result set.
+The head with variable names and the optional link array SHOULD NOT be included in these events.
+The server MUST prune deletions and additions that cancel each other out before emitting this event.
+The server MAY emit multiple <code>update</code> events before an <code>up-to-date</code> event to batch changes.</p>
+   </dl>
+   <p class="note" role="note"><span class="marker">NOTE:</span> When processing updates, the deletions should be applied before additions to avoid transient inconsistencies in the result set.</p>
+   <dl>
+    <dt data-md><dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="up-to-date">up-to-date</dfn>
+    <dd data-md>
+     <p>This event signals that the client’s view is consistent with the server’s state at a specific point in time.
+It indicates that all changes known up to the included timestamp have been processed and any resulting <code>update</code> events have been emitted.
+The payload MUST include a timestamp indicating this consistency point.</p>
+    <dt data-md><dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="error">error</dfn>
+    <dd data-md>
+     <p>This event indicates a terminal failure in the stream generation.
+After emitting this event, the server MUST close the connection.
+The payload MUST include an error code and a description.
+This event is reserved for errors occurring <em>after</em> the stream has started; initial request errors MUST be handled via standard HTTP status codes.</p>
+   </dl>
+   <h3 class="heading settled" data-level="2.3" id="events-json"><span class="secno">2.3. </span><span class="content">Events JSON</span><a class="self-link" href="#events-json"></a></h3>
+   <p>This section defines the JSON serialization for the incremental events.
+The <code>event</code> field of the SSE message corresponds to the event type defined in <a href="#events-semantics">§ 2.2 Events Semantics</a>.
+The <code>data</code> field contains the JSON payload.</p>
+   <h4 class="heading settled" data-level="2.3.1" id="json-initial"><span class="secno">2.3.1. </span><span class="content"><code>initial</code> Event</span><a class="self-link" href="#json-initial"></a></h4>
+   <p>The <code>initial</code> event payload follows the <a data-link-type="dfn" href="https://www.w3.org/TR/sparql11-results-json/#sparql-results-json" id="ref-for-sparql-results-json①">SPARQL Results JSON</a> format.</p>
+   <div class="example" id="example-a073cbed">
+    <a class="self-link" href="#example-a073cbed"></a>
+
+<pre>event: initial
 data: {
-data:   "head": { "vars": [ "x", "y" ] },
+data:   "head": { "vars": [ "book", "title" ] },
 data:   "results": {
 data:     "bindings": [
-data:       { "x": { "type": "uri", "value": "http://example.org/a" },
-data:         "y": { "type": "literal", "value": "1", "datatype": "http://www.w3.org/2001/XMLSchema#integer" } }
+data:       {
+data:         "book": { "type": "uri", "value": "http://example.org/book/book1" },
+data:         "title": { "type": "literal", "value": "SPARQL Tutorial" }
+data:       }
 data:     ]
 data:   }
-data: }</p>
-   <p>The initial event MAY include a top-level "checksum" field in addition to the fields defined by <a data-link-type="biblio" href="#biblio-sparql11-results-json" title="SPARQL 1.1 Query Results JSON Format">[SPARQL11-RESULTS-JSON]</a>. When present, this field MUST be a JSON string and MUST conform to the checksum semantics described in the Checksums section.</p>
-   <h3 class="heading settled" data-level="5.6" id="update-event-payload"><span class="secno">5.6. </span><span class="content">Update event</span><a class="self-link" href="#update-event-payload"></a></h3>
-   <p>For SSE result streams, the payload of an <code>update</code> event MUST be encoded using
-the serialization specified by the <code>serialization</code> parameter. This specification
-normatively defines the JSON encoding. If <code>serialization=xml</code> is used, an
-implementation-defined XML encoding of additions and deletions MAY be used.</p>
-   <p>{
-    "additions": {
-        "bindings": [ /* array of binding objects, as in SPARQL Results JSON <em>/ ]
-    },
-    "deletions": {
-        "bindings": [ /</em> array of binding objects, as in SPARQL Results JSON <em>/ ]
-    },
-    "checksum": "..." /</em> optional */
-}</p>
-   <p>Where:</p>
-   <dl class="update-payload">
-    <dt><code>"additions"</code>
-    <dd>
-     <p>REQUIRED. An object with a <code>"bindings"</code> array.</p>
-     <p>Each entry in <code>"bindings"</code> MUST be a binding object as defined for <code>results.bindings</code> in <a data-link-type="biblio" href="#biblio-sparql11-results-json" title="SPARQL 1.1 Query Results JSON Format">[SPARQL11-RESULTS-JSON]</a>.</p>
-     <p>The bindings in <code>additions.bindings</code> represent solution mappings newly added to the result set, relative to the most recent prior state.</p>
-     <p>If there are no additions, <code>additions.bindings</code> MAY be an empty array.</p>
-    <dt><code>"deletions"</code>
-    <dd>
-     <p>REQUIRED. An object with a <code>"bindings"</code> array.</p>
-     <p>Each entry in <code>deletions.bindings</code> MUST be a binding object as defined for <code>results.bindings</code> in <a data-link-type="biblio" href="#biblio-sparql11-results-json" title="SPARQL 1.1 Query Results JSON Format">[SPARQL11-RESULTS-JSON]</a>.</p>
-     <p>The bindings in <code>deletions.bindings</code> represent solution mappings removed from the result set, relative to the most recent prior state.</p>
-     <p>If there are no deletions, <code>deletions.bindings</code> MAY be an empty array.</p>
-    <dt><code>"checksum"</code>
-    <dd>
-     <p>OPTIONAL. A JSON string conforming to the checksum semantics described later in this document (see the Checksums section).</p>
-   </dl>
-   <p>Services MUST apply deletions and additions atomically for the logical state represented by the update event. Within the event, deletions conceptually occur before additions when computing the new result set.</p>
-   <p>Clients that maintain a local view of the result set should remove all bindings specified in <code>deletions.bindings</code> and then add all bindings specified in <code>additions.bindings</code>.</p>
-   <h3 class="heading settled" data-level="5.7" id="uptodate-event-payload"><span class="secno">5.7. </span><span class="content">Up-to-date event</span><a class="self-link" href="#uptodate-event-payload"></a></h3>
-   <p>The payload of an <code>up-to-date</code> event MUST be encoded using the serialization
-selected by the <code>serialization</code> parameter. In JSON mode, the payload is an
-object containing an optional <code>"checksum"</code> string. In XML mode, the payload is
-an XML element conveying the same information.</p>
-   <p>{
-    "checksum": "..." /* optional */
-}</p>
-   <p>Where:</p>
-   <dl class="uptodate-payload">
-    <dt><code>"checksum"</code>
-    <dd>OPTIONAL. A string conforming to the semantics described later in the Checksums section.
-   </dl>
-   <p>An up-to-date event MUST NOT introduce additions or deletions. It is purely a signal of the service’s maintenance state. Services SHOULD emit an up-to-date event after the initial event (once the initial result set has been fully produced and no further changes are pending) and after applying each subsequent batch of changes, whenever the result has again become current with respect to all known committed changes.</p>
-   <h3 class="heading settled" data-level="5.8" id="event-structure"><span class="secno">5.8. </span><span class="content">Event Structure</span><a class="self-link" href="#event-structure"></a></h3>
-   <p>Each SSE event has the form defined in <a data-link-type="biblio" href="#biblio-html" title="HTML Standard">[HTML]</a>:</p>
-<pre class="language-text highlight">event: &lt;event-name>
-data: &lt;payload-line-1>
-data: &lt;payload-line-2>
-...
+data: }
 </pre>
-   <p>The payload of an event is obtained by concatenating the <code>data:</code> lines with <code>\n</code> (U+000A) line separators, as defined by <a data-link-type="biblio" href="#biblio-html" title="HTML Standard">[HTML]</a>. For JSON-based streams (the only normative serialization in this version):</p>
+   </div>
+   <h4 class="heading settled" data-level="2.3.2" id="json-processing"><span class="secno">2.3.2. </span><span class="content"><code>processing</code> Event</span><a class="self-link" href="#json-processing"></a></h4>
+   <p>The <code>processing</code> event payload is a JSON object that MAY contain a <code>timestamp</code> property (xsd:dateTime) indicating the time of the latest processed change.</p>
+   <div class="example" id="example-16de607f">
+    <a class="self-link" href="#example-16de607f"></a>
+
+<pre>event: processing
+data: { "timestamp": "2024-11-24T10:00:00Z" }
+</pre>
+   </div>
+   <h4 class="heading settled" data-level="2.3.3" id="json-update"><span class="secno">2.3.3. </span><span class="content"><code>update</code> Event</span><a class="self-link" href="#json-update"></a></h4>
+   <p>The <code>update</code> event payload is a JSON object containing <code>additions</code> and <code>deletions</code> arrays.
+Each array contains bindings formatted exactly as the <code>bindings</code> array in <a data-link-type="dfn" href="https://www.w3.org/TR/sparql11-results-json/#sparql-results-json" id="ref-for-sparql-results-json②">SPARQL Results JSON</a>.</p>
+   <div class="example" id="example-2da82829">
+    <a class="self-link" href="#example-2da82829"></a>
+
+<pre>event: update
+data: {
+data:   "additions": [
+data:     {
+data:       "book": { "type": "uri", "value": "http://example.org/book/book2" },
+data:       "title": { "type": "literal", "value": "The Semantic Web" }
+data:     }
+data:   ],
+data:   "deletions": [
+data:     {
+data:       "book": { "type": "uri", "value": "http://example.org/book/book1" },
+data:       "title": { "type": "literal", "value": "SPARQL Tutorial" }
+data:     }
+data:   ]
+data: }
+</pre>
+   </div>
+   <h4 class="heading settled" data-level="2.3.4" id="json-up-to-date"><span class="secno">2.3.4. </span><span class="content"><code>up-to-date</code> Event</span><a class="self-link" href="#json-up-to-date"></a></h4>
+   <p>The <code>up-to-date</code> event payload is a JSON object that MUST contain a <code>timestamp</code> property (xsd:dateTime) indicating the consistency point.</p>
+   <div class="example" id="example-48161fcf">
+    <a class="self-link" href="#example-48161fcf"></a>
+
+<pre>event: up-to-date
+data: { "timestamp": "2024-11-24T10:05:00Z" }
+</pre>
+   </div>
+   <h4 class="heading settled" data-level="2.3.5" id="json-error"><span class="secno">2.3.5. </span><span class="content"><code>error</code> Event</span><a class="self-link" href="#json-error"></a></h4>
+   <p>The <code>error</code> event payload is a JSON object containing <code>status</code> (integer) and <code>statusText</code> (string) properties.</p>
+   <div class="example" id="example-ba722301">
+    <a class="self-link" href="#example-ba722301"></a>
+
+<pre>event: error
+data: {
+data:   "status": 500,
+data:   "statusText": "Internal Server Error: Query execution timeout"
+data: }
+</pre>
+   </div>
+   <h3 class="heading settled" data-level="2.4" id="events-xml"><span class="secno">2.4. </span><span class="content">Events XML</span><a class="self-link" href="#events-xml"></a></h3>
+   <p>This section defines the XML serialization for the incremental events.
+The <code>event</code> field of the SSE message corresponds to the event type defined in <a href="#events-semantics">§ 2.2 Events Semantics</a>.
+The <code>data</code> field contains the XML payload.
+The incremental protocol elements are defined in the namespace <code>http://www.w3.org/ns/sparql-incremental#</code>.
+Standard SPARQL results elements are used within this wrapper in the <code>http://www.w3.org/2005/sparql-results#</code> namespace.</p>
+   <p class="issue" id="issue-275ce785"><a class="self-link" href="#issue-275ce785"></a> The <code>http://www.w3.org/ns/sparql-incremental#</code> namespace needs to be registered.</p>
+   <h4 class="heading settled" data-level="2.4.1" id="xml-initial"><span class="secno">2.4.1. </span><span class="content"><code>initial</code> Event</span><a class="self-link" href="#xml-initial"></a></h4>
+   <p>The <code>initial</code> event payload follows the <a data-link-type="dfn" href="https://www.w3.org/TR/sparql11-results-xml/#sparql-results-xml" id="ref-for-sparql-results-xml①">SPARQL Results XML</a> format.
+It uses the standard SPARQL results namespace.</p>
+   <div class="example" id="example-7208e6a4">
+    <a class="self-link" href="#example-7208e6a4"></a>
+
+<pre>event: initial
+data: &lt;?xml version="1.0"?>
+data: &lt;sparql xmlns="http://www.w3.org/2005/sparql-results#">
+data:   &lt;head>
+data:     &lt;variable name="book"/>
+data:     &lt;variable name="title"/>
+data:   &lt;/head>
+data:   &lt;results>
+data:     &lt;result>
+data:       &lt;binding name="book">&lt;uri>http://example.org/book/book1&lt;/uri>&lt;/binding>
+data:       &lt;binding name="title">&lt;literal>SPARQL Tutorial&lt;/literal>&lt;/binding>
+data:     &lt;/result>
+data:   &lt;/results>
+data: &lt;/sparql>
+</pre>
+   </div>
+   <h4 class="heading settled" data-level="2.4.2" id="xml-processing"><span class="secno">2.4.2. </span><span class="content"><code>processing</code> Event</span><a class="self-link" href="#xml-processing"></a></h4>
+   <p>The <code>processing</code> event payload is an XML element <code>processing</code> in the incremental namespace that MAY contain a <code>timestamp</code> attribute (xsd:dateTime).</p>
+   <div class="example" id="example-25efb3b4">
+    <a class="self-link" href="#example-25efb3b4"></a>
+
+<pre>event: processing
+data: &lt;processing xmlns="http://www.w3.org/ns/sparql-incremental#" timestamp="2024-11-24T10:00:00Z"/>
+</pre>
+   </div>
+   <h4 class="heading settled" data-level="2.4.3" id="xml-update"><span class="secno">2.4.3. </span><span class="content"><code>update</code> Event</span><a class="self-link" href="#xml-update"></a></h4>
+   <p>The <code>update</code> event payload is an XML element <code>update</code> in the incremental namespace containing <code>additions</code> and <code>deletions</code> child elements.
+These elements contain <code>result</code> elements formatted exactly as in <a data-link-type="dfn" href="https://www.w3.org/TR/sparql11-results-xml/#sparql-results-xml" id="ref-for-sparql-results-xml②">SPARQL Results XML</a>, using the standard SPARQL results namespace.</p>
+   <div class="example" id="example-d9133e90">
+    <a class="self-link" href="#example-d9133e90"></a>
+
+<pre>event: update
+data: &lt;update xmlns="http://www.w3.org/ns/sparql-incremental#">
+data:   &lt;additions>
+data:     &lt;result xmlns="http://www.w3.org/2005/sparql-results#">
+data:       &lt;binding name="book">&lt;uri>http://example.org/book/book2&lt;/uri>&lt;/binding>
+data:       &lt;binding name="title">&lt;literal>The Semantic Web&lt;/literal>&lt;/binding>
+data:     &lt;/result>
+data:   &lt;/additions>
+data:   &lt;deletions>
+data:     &lt;result xmlns="http://www.w3.org/2005/sparql-results#">
+data:       &lt;binding name="book">&lt;uri>http://example.org/book/book1&lt;/uri>&lt;/binding>
+data:       &lt;binding name="title">&lt;literal>SPARQL Tutorial&lt;/literal>&lt;/binding>
+data:     &lt;/result>
+data:   &lt;/deletions>
+data: &lt;/update>
+</pre>
+   </div>
+   <h4 class="heading settled" data-level="2.4.4" id="xml-up-to-date"><span class="secno">2.4.4. </span><span class="content"><code>up-to-date</code> Event</span><a class="self-link" href="#xml-up-to-date"></a></h4>
+   <p>The <code>up-to-date</code> event payload is an XML element <code>up-to-date</code> in the incremental namespace that MUST contain a <code>timestamp</code> attribute (xsd:dateTime).</p>
+   <div class="example" id="example-964651aa">
+    <a class="self-link" href="#example-964651aa"></a>
+
+<pre>event: up-to-date
+data: &lt;up-to-date xmlns="http://www.w3.org/ns/sparql-incremental#" timestamp="2024-11-24T10:05:00Z"/>
+</pre>
+   </div>
+   <h4 class="heading settled" data-level="2.4.5" id="xml-error"><span class="secno">2.4.5. </span><span class="content"><code>error</code> Event</span><a class="self-link" href="#xml-error"></a></h4>
+   <p>The <code>error</code> event payload is an XML element <code>error</code> in the incremental namespace containing <code>status</code> and <code>statusText</code> attributes.</p>
+   <div class="example" id="example-67d9aab8">
+    <a class="self-link" href="#example-67d9aab8"></a>
+
+<pre>event: error
+data: &lt;error xmlns="http://www.w3.org/ns/sparql-incremental#" status="500" statusText="Internal Server Error: Query execution timeout"/>
+</pre>
+   </div>
+   <h3 class="heading settled" data-level="2.5" id="events-csv-tsv"><span class="secno">2.5. </span><span class="content">Events CSV and TSV</span><a class="self-link" href="#events-csv-tsv"></a></h3>
+   <p>This section defines the CSV and TSV serializations for the incremental events.
+The <code>event</code> field of the SSE message corresponds to the event type defined in <a href="#events-semantics">§ 2.2 Events Semantics</a>.
+The <code>data</code> field contains the payload formatted according to <a data-link-type="dfn" href="https://www.w3.org/TR/sparql11-results-csv-tsv/#sparql-results-csv" id="ref-for-sparql-results-csv">SPARQL Results CSV</a> or <a data-link-type="dfn" href="https://www.w3.org/TR/sparql11-results-csv-tsv/#sparql-results-tsv" id="ref-for-sparql-results-tsv">SPARQL Results TSV</a>.
+For TSV, the values MUST be encoded as defined in <a data-link-type="dfn" href="https://www.w3.org/TR/sparql11-results-csv-tsv/#sparql-results-tsv" id="ref-for-sparql-results-tsv①">SPARQL Results TSV</a> (e.g., IRIs enclosed in <code>&lt;></code>).</p>
+   <h4 class="heading settled" data-level="2.5.1" id="csv-tsv-initial"><span class="secno">2.5.1. </span><span class="content"><code>initial</code> Event</span><a class="self-link" href="#csv-tsv-initial"></a></h4>
+   <p>The <code>initial</code> event payload follows the standard <a data-link-type="dfn" href="https://www.w3.org/TR/sparql11-results-csv-tsv/#sparql-results-csv" id="ref-for-sparql-results-csv①">SPARQL Results CSV</a> or <a data-link-type="dfn" href="https://www.w3.org/TR/sparql11-results-csv-tsv/#sparql-results-tsv" id="ref-for-sparql-results-tsv②">SPARQL Results TSV</a> format.</p>
+   <div class="example" id="example-3057508a">
+    <a class="self-link" href="#example-3057508a"></a>
+
+<pre>event: initial
+data: book,title
+data: http://example.org/book/book1,"SPARQL Tutorial"
+</pre>
+   </div>
+   <h4 class="heading settled" data-level="2.5.2" id="csv-tsv-processing"><span class="secno">2.5.2. </span><span class="content"><code>processing</code> Event</span><a class="self-link" href="#csv-tsv-processing"></a></h4>
+   <p>The <code>processing</code> event payload is a CSV/TSV document with a single column <code>timestamp</code>.</p>
+   <div class="example" id="example-5a29a6c4">
+    <a class="self-link" href="#example-5a29a6c4"></a>
+
+<pre>event: processing
+data: timestamp
+data: 2024-11-24T10:00:00Z
+</pre>
+   </div>
+   <h4 class="heading settled" data-level="2.5.3" id="csv-tsv-update"><span class="secno">2.5.3. </span><span class="content"><code>update</code> Event</span><a class="self-link" href="#csv-tsv-update"></a></h4>
+   <p>The <code>update</code> event payload is a CSV/TSV document.
+To distinguish between additions and deletions, the payload MUST include a special column named <code>_op</code> as the first column.
+The values in this column MUST be <code>add</code> for additions and <code>del</code> for deletions.
+The remaining columns correspond to the variables in the query results.</p>
+   <div class="example" id="example-68234a1b">
+    <a class="self-link" href="#example-68234a1b"></a>
+
+<pre>event: update
+data: _op,book,title
+data: add,http://example.org/book/book2,"The Semantic Web"
+data: del,http://example.org/book/book1,"SPARQL Tutorial"
+</pre>
+   </div>
+   <p class="note" role="note"><span class="marker">NOTE:</span> This serialization does not allow to update the head information (variable names).</p>
+   <h4 class="heading settled" data-level="2.5.4" id="csv-tsv-up-to-date"><span class="secno">2.5.4. </span><span class="content"><code>up-to-date</code> Event</span><a class="self-link" href="#csv-tsv-up-to-date"></a></h4>
+   <p>The <code>up-to-date</code> event payload is a CSV/TSV document with a single column <code>timestamp</code>.</p>
+   <div class="example" id="example-edb9af5d">
+    <a class="self-link" href="#example-edb9af5d"></a>
+
+<pre>event: up-to-date
+data: timestamp
+data: 2024-11-24T10:05:00Z
+</pre>
+   </div>
+   <h4 class="heading settled" data-level="2.5.5" id="csv-tsv-error"><span class="secno">2.5.5. </span><span class="content"><code>error</code> Event</span><a class="self-link" href="#csv-tsv-error"></a></h4>
+   <p>The <code>error</code> event payload is a CSV/TSV document with columns <code>status</code> and <code>statusText</code>.</p>
+   <div class="example" id="example-ab0278e8">
+    <a class="self-link" href="#example-ab0278e8"></a>
+
+<pre>event: error
+data: status,statusText
+data: 500,"Internal Server Error: Query execution timeout"
+</pre>
+   </div>
+   <h3 class="heading settled" data-level="2.6" id="events-rdf"><span class="secno">2.6. </span><span class="content">Events RDF</span><a class="self-link" href="#events-rdf"></a></h3>
+   <p>This section defines the RDF serialization for the incremental events.
+This serialization is used when the client negotiates an RDF media type (e.g., <code>text/turtle</code>, <code>application/trig</code>, <code>application/ld+json</code>).
+The <code>event</code> field of the SSE message corresponds to the event type defined in <a href="#events-semantics">§ 2.2 Events Semantics</a>.
+The <code>data</code> field contains the RDF payload serialized in the negotiated format.</p>
+   <p>The incremental protocol terms are defined in the namespace <code>http://www.w3.org/ns/sparql-incremental#</code> (prefix <code>sip</code>).</p>
+   <h4 class="heading settled" data-level="2.6.1" id="rdf-initial"><span class="secno">2.6.1. </span><span class="content"><code>initial</code> Event</span><a class="self-link" href="#rdf-initial"></a></h4>
+   <p>The <code>initial</code> event payload contains the initial result.</p>
    <ul>
     <li data-md>
-     <p>The payload of each event MUST be a single well-formed JSON text.</p>
+     <p>For <code>CONSTRUCT</code> or <code>DESCRIBE</code> queries, the payload is the resulting RDF Graph.</p>
     <li data-md>
-     <p>JSON documents MUST be encoded in UTF-8.</p>
+     <p>For <code>SELECT</code> queries, the payload is the result set represented in RDF using the <a href="https://www.w3.org/TR/rdf-sparql-json-res/#rdf-result-set-vocabulary">SPARQL 1.1 Result Set Vocabulary</a> (prefix <code>rs</code>).</p>
    </ul>
-   <h4 class="heading settled" data-level="5.8.1" id="event-types"><span class="secno">5.8.1. </span><span class="content">Event types {#event-types}</span><a class="self-link" href="#event-types"></a></h4>
-   <p>The following event types are defined by this specification:</p>
-   <dl class="event-types">
-    <dt><code>initial</code>
-    <dd>Conveys a complete SPARQL result set for the query. Exactly one <code>initial</code> event MUST appear in a stream, and it MUST be the first event carrying query results.
-    <dt><code>update</code>
-    <dd>Conveys incremental additions and deletions relative to the most recently delivered logical result state. Zero or more <code>update</code> events MAY appear.
-    <dt><code>up-to-date</code>
-    <dd>Signals that, at the time of emission, all known committed changes affecting the query have been reflected in the result state. One or more <code>up-to-date</code> events MUST appear (at least once after the <code>initial</code> event).
-   </dl>
-   <p>User agents and clients MUST ignore any SSE events whose <code>event:</code> value is not one of the above, unless otherwise negotiated out-of-band.</p>
-   <p>Event Ordering and Semantics {#event-order}</p>
-   <p>Within an SSE result stream:</p>
-   <p>A service MUST emit exactly one initial event as the first event that carries query results.</p>
-   <p>After the initial event, the service MAY emit any number of update and up-to-date events.</p>
-   <p>For any given query:</p>
-   <p>The sequence of initial and update events collectively describes a sequence of result sets.</p>
-   <p>Applying the additions and deletions in order yields a sequence of solution sequences, each of which MUST be a valid result of the query over some logical state of the underlying data.</p>
-   <p>An up-to-date event indicates that, at the time it is sent, all changes to the underlying data that the service has accepted and committed up to that moment have been reflected in the result set.</p>
-   <p>Services MAY batch changes arbitrarily:</p>
-   <p>A single update event MAY contain multiple additions and deletions.</p>
-   <p>A service MAY emit update events per binding, per group of bindings, or per internal update cycle.</p>
-   <p>If there are no changes in a particular maintenance cycle, the service MAY omit an update event entirely.</p>
-   <p>Clients MUST NOT assume any fixed mapping between underlying data operations and individual update events.</p>
-   <p>Checksums {#checksums}</p>
-   <p>Checksums are OPTIONAL and are intentionally specified as opaque strings.
-Checksum semantics {#checksum-semantics}</p>
-   <p>A checksum is any value chosen by the service such that:</p>
-   <p>For a given query and set of result bindings, the service can compute a checksum string.</p>
-   <p>If two checksums produced by the same service, for the same query and query parameters, are equal, then the corresponding result sets MUST be equal as multisets of solution mappings.</p>
-   <p>No particular checksum algorithm is mandated by this specification. Implementations MAY use cryptographic hashes, non-cryptographic hashes, version identifiers, or any other mechanism that meets the above criteria.
-Checksum placement {#checksum-placement}</p>
-   <p>Checksums MAY appear in:</p>
-   <p>the initial event payload, as a top-level "checksum" field;</p>
-   <p>any update event payload, as a top-level "checksum" field; and</p>
-   <p>any up-to-date event payload, as a top-level "checksum" field.</p>
-   <p>Checksums MAY be omitted from any or all events.</p>
-   <p>Clients that understand checksums MAY use them to:</p>
-   <p>verify that the locally maintained result set matches the service’s view; and</p>
-   <p>detect and recover from missed update events (for example, after reconnecting).</p>
-   <p>Behavior Under Updates {#update-behavior}
-Update model {#update-model}</p>
-   <p>This specification is agnostic to how the service maintains query results under data updates (e.g., via incremental view maintenance, recomputation, or hybrid strategies). However:</p>
-   <p>Every sequence of initial and update events MUST correspond to some valid sequence of result sets of the query over a sequence of logical database states.</p>
-   <p>Services MUST ensure that deletions are only announced for solution mappings that have previously been present in the result set (either in the initial event or in some earlier update event).</p>
-   <p>Granularity and batching {#granularity}</p>
-   <p>Services have full freedom in choosing the granularity of update events:</p>
-   <p>An update event MAY represent a single logical change (e.g., one inserted triple).</p>
-   <p>An update event MAY represent multiple logical changes, consolidated into a single batch of additions and deletions.</p>
-   <p>Services MAY coalesce changes to the same solution mapping into a single event, or split them across multiple events.</p>
-   <p>To reflect the user requirement:</p>
-   <p>Updates don’t need to be sent when all changes have been processed. This can be binding per binding.</p>
-   <p>This specification clarifies that:</p>
-   <p>A service is not required to emit an update event if no changes occurred during a maintenance cycle.</p>
-   <p>A service MAY emit update events either per binding (fine-grained) or per batch of bindings (coarse-grained).</p>
-   <p>Stream Lifecycle {#lifecycle}
-Stream start {#stream-start}</p>
-   <p>Upon receiving a SPARQL query request whose Accept header indicates that the client can accept an SSE result stream:</p>
-   <p>The service determines whether it is willing and able to serve this query via SSE.</p>
-   <p>If so, it responds with HTTP 200 OK, sets Content-Type: text/event-stream, and begins emitting SSE events as specified above.</p>
-   <p>If not, it responds as a regular SPARQL Protocol service, ignoring the SSE-related Accept values.</p>
-   <p>Stream termination {#stream-termination}</p>
-   <p>An SSE result stream terminates when:</p>
-   <p>the client closes the connection; or</p>
-   <p>the service closes the connection.</p>
-   <p>Services MAY terminate an SSE stream at any time, for example:</p>
-   <p>due to administrative policy;</p>
-   <p>due to resource exhaustion;</p>
-   <p>after a configured maximum duration; or</p>
-   <p>when the query result becomes known to be immutable (e.g., against a static dataset), after having emitted an up-to-date event.</p>
-   <p>Upon termination, no further guarantees are made about the completeness of any subsequent local maintenance performed by the client. Clients SHOULD treat stream termination as an indication that the server will not send further updates and SHOULD fall back to other mechanisms if continued maintenance is required (e.g., by issuing a new query).
-Error Handling {#errors}</p>
-   <p>Transport-level errors (e.g., network interruptions) are handled as defined by HTTP and <a data-link-type="biblio" href="#biblio-html" title="HTML Standard">[HTML]</a> for server-sent events. This specification does not introduce additional error signaling within the SSE protocol.</p>
-   <p>Services MAY choose to encode application-level errors as SSE events with other event names, but such events are not defined by this version of the specification. Clients MUST ignore SSE events whose event name is not initial, update, or up-to-date, unless they have an out-of-band agreement to process them.
-Security Considerations {#security}</p>
-   <p>This specification introduces a long-lived HTTP connection per active query. Implementers SHOULD consider:</p>
-   <p>Resource limits to prevent a single client from exhausting server resources with many concurrent SSE queries.</p>
-   <p>Authentication and authorization for queries and for continued subscription to updates.</p>
-   <p>Confidentiality and integrity of streams (e.g., by using HTTPS).</p>
-   <p>Checksums, if implemented with cryptographic hashes, SHOULD be chosen to avoid leaking sensitive information about the underlying data beyond what is already exposed by the query results themselves.
-Privacy Considerations {#privacy}</p>
-   <p>Incremental result delivery can make the timing and pattern of updates observable to clients, which may reveal information about the underlying system’s update behavior. Services and deployments concerned with such side channels SHOULD consider rate-limiting, batching, or other mitigations.</p>
-   <p>References {#references}</p>
-   <p>Informative and normative references are inherited from <a data-link-type="biblio" href="#biblio-sparql11-query" title="SPARQL 1.1 Query Language">[SPARQL11-QUERY]</a>, <a data-link-type="biblio" href="#biblio-sparql11-protocol" title="SPARQL 1.1 Protocol">[SPARQL11-PROTOCOL]</a>, <a data-link-type="biblio" href="#biblio-sparql11-results-json" title="SPARQL 1.1 Query Results JSON Format">[SPARQL11-RESULTS-JSON]</a>, and <a data-link-type="biblio" href="#biblio-html" title="HTML Standard">[HTML]</a>.</p>
+   <div class="example" id="example-50ecd7d8">
+    <a class="self-link" href="#example-50ecd7d8"></a>
+
+<pre>event: initial
+data: @prefix rs: &lt;http://www.w3.org/2001/sw/DataAccess/tests/result-set#> .
+data: @prefix : &lt;http://example.org/> .
+data:
+data: [] a rs:ResultSet ;
+data:    rs:resultVariable "book", "title" ;
+data:    rs:solution [
+data:      rs:binding [ rs:variable "book" ; rs:value :book1 ] ;
+data:      rs:binding [ rs:variable "title" ; rs:value "SPARQL Tutorial" ]
+data:    ] .
+</pre>
+   </div>
+   <h4 class="heading settled" data-level="2.6.2" id="rdf-processing"><span class="secno">2.6.2. </span><span class="content"><code>processing</code> Event</span><a class="self-link" href="#rdf-processing"></a></h4>
+   <p>The <code>processing</code> event payload contains an instance of <code>sip:Processing</code>.</p>
+   <div class="example" id="example-062b792d">
+    <a class="self-link" href="#example-062b792d"></a>
+
+<pre>event: processing
+data: @prefix sip: &lt;http://www.w3.org/ns/sparql-incremental#> .
+data: @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#> .
+data:
+data: [] a sip:Processing ;
+data:    sip:timestamp "2024-11-24T10:00:00Z"^^xsd:dateTime .
+</pre>
+   </div>
+   <h4 class="heading settled" data-level="2.6.3" id="rdf-update"><span class="secno">2.6.3. </span><span class="content"><code>update</code> Event</span><a class="self-link" href="#rdf-update"></a></h4>
+   <p>The <code>update</code> event payload conveys additions and deletions.
+The representation depends on whether the negotiated RDF format supports multiple graphs (Datasets) or only a single graph (Triples).</p>
+   <h5 class="heading settled" data-level="2.6.3.1" id="rdf-update-dataset"><span class="secno">2.6.3.1. </span><span class="content">Dataset Formats (TriG, N-Quads, JSON-LD)</span><a class="self-link" href="#rdf-update-dataset"></a></h5>
+   <p>If the format supports datasets, the additions and deletions MUST be placed in named graphs identified by <code>sip:additions</code> and <code>sip:deletions</code>.</p>
+   <div class="example" id="example-defe8a31">
+    <a class="self-link" href="#example-defe8a31"></a>
+
+<pre>event: update
+data: @prefix sip: &lt;http://www.w3.org/ns/sparql-incremental#> .
+data: @prefix : &lt;http://example.org/> .
+data:
+data: sip:additions {
+data:   :book2 :title "The Semantic Web" .
+data: }
+data:
+data: sip:deletions {
+data:   :book1 :title "SPARQL Tutorial" .
+data: }
+</pre>
+   </div>
+   <h5 class="heading settled" data-level="2.6.3.2" id="rdf-update-triples"><span class="secno">2.6.3.2. </span><span class="content">Triple Formats (Turtle, N-Triples, RDF/XML)</span><a class="self-link" href="#rdf-update-triples"></a></h5>
+   <p>If the format only supports a single graph, the additions and deletions MUST be described using standard RDF Reification.
+The <code>sip:Update</code> instance links to the reified statements via <code>sip:additions</code> and <code>sip:deletions</code>.</p>
+   <div class="example" id="example-98e27c8f">
+    <a class="self-link" href="#example-98e27c8f"></a>
+
+<pre>event: update
+data: @prefix sip: &lt;http://www.w3.org/ns/sparql-incremental#> .
+data: @prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+data: @prefix : &lt;http://example.org/> .
+data:
+data: [] a sip:Update ;
+data:    sip:additions [
+data:      a rdf:Statement ;
+data:      rdf:subject :book2 ; rdf:predicate :title ; rdf:object "The Semantic Web"
+data:    ] ;
+data:    sip:deletions [
+data:      a rdf:Statement ;
+data:      rdf:subject :book1 ; rdf:predicate :title ; rdf:object "SPARQL Tutorial"
+data:    ] .
+</pre>
+   </div>
+   <h4 class="heading settled" data-level="2.6.4" id="rdf-up-to-date"><span class="secno">2.6.4. </span><span class="content"><code>up-to-date</code> Event</span><a class="self-link" href="#rdf-up-to-date"></a></h4>
+   <p>The <code>up-to-date</code> event payload contains an instance of <code>sip:UpToDate</code>.</p>
+   <div class="example" id="example-b90daadb">
+    <a class="self-link" href="#example-b90daadb"></a>
+
+<pre>event: up-to-date
+data: @prefix sip: &lt;http://www.w3.org/ns/sparql-incremental#> .
+data: @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#> .
+data:
+data: [] a sip:UpToDate ;
+data:    sip:timestamp "2024-11-24T10:05:00Z"^^xsd:dateTime .
+</pre>
+   </div>
+   <h4 class="heading settled" data-level="2.6.5" id="rdf-error"><span class="secno">2.6.5. </span><span class="content"><code>error</code> Event</span><a class="self-link" href="#rdf-error"></a></h4>
+   <p>The <code>error</code> event payload contains an instance of <code>sip:Error</code>.</p>
+   <div class="example" id="example-90b3b096">
+    <a class="self-link" href="#example-90b3b096"></a>
+
+<pre>event: error
+data: @prefix sip: &lt;http://www.w3.org/ns/sparql-incremental#> .
+data:
+data: [] a sip:Error ;
+data:    sip:status 500 ;
+data:    sip:statusText "Internal Server Error: Query execution timeout" .
+</pre>
+   </div>
   </main>
   <div data-fill-with="conformance">
    <h2 class="no-ref no-num heading settled" id="conformance"><span class="content">
@@ -2757,11 +2737,11 @@ Privacy Considerations {#privacy}</p>
   <h2 class="no-num no-ref heading settled" id="index"><span class="content">Index</span><a class="self-link" href="#index"></a></h2>
   <h3 class="no-num no-ref heading settled" id="index-defined-here"><span class="content">Terms defined by this specification</span><a class="self-link" href="#index-defined-here"></a></h3>
   <ul class="index">
-   <li><a href="#checksum">Checksum</a><span>, in § 3</span>
-   <li><a href="#initial-event">Initial event</a><span>, in § 3</span>
-   <li><a href="#sse-result-stream">SSE result stream</a><span>, in § 3</span>
-   <li><a href="#update-event">Update event</a><span>, in § 3</span>
-   <li><a href="#up-to-date-event">Up-to-date event</a><span>, in § 3</span>
+   <li><a href="#error">error</a><span>, in § 2.2</span>
+   <li><a href="#initial">initial</a><span>, in § 2.2</span>
+   <li><a href="#processing">processing</a><span>, in § 2.2</span>
+   <li><a href="#update">update</a><span>, in § 2.2</span>
+   <li><a href="#up-to-date">up-to-date</a><span>, in § 2.2</span>
   </ul>
   <h3 class="no-num no-ref heading settled" id="index-defined-elsewhere"><span class="content">Terms defined by reference</span><a class="self-link" href="#index-defined-elsewhere"></a></h3>
   <ul class="index">
@@ -2778,9 +2758,25 @@ Privacy Considerations {#privacy}</p>
      <li><span class="dfn-paneled" id="b1247b84">SPARQL Protocol service</span>
     </ul>
    <li>
+    <a data-link-type="biblio">[SPARQL11-QUERY]</a> defines the following terms:
+    <ul>
+     <li><span class="dfn-paneled" id="3a60568d">SPARQL Query</span>
+    </ul>
+   <li>
+    <a data-link-type="biblio">[SPARQL11-RESULTS-CSV-TSV]</a> defines the following terms:
+    <ul>
+     <li><span class="dfn-paneled" id="5019ab56">SPARQL Results CSV</span>
+     <li><span class="dfn-paneled" id="785bade8">SPARQL Results TSV</span>
+    </ul>
+   <li>
     <a data-link-type="biblio">[SPARQL11-RESULTS-JSON]</a> defines the following terms:
     <ul>
      <li><span class="dfn-paneled" id="a82e39eb">SPARQL Results JSON</span>
+    </ul>
+   <li>
+    <a data-link-type="biblio">[SPARQL11-RESULTS-XML]</a> defines the following terms:
+    <ul>
+     <li><span class="dfn-paneled" id="11dca5a8">SPARQL Results XML</span>
     </ul>
   </ul>
   <h2 class="no-num no-ref heading settled" id="references"><span class="content">References</span><a class="self-link" href="#references"></a></h2>
@@ -2792,14 +2788,17 @@ Privacy Considerations {#privacy}</p>
    <dd>S. Bradner. <a href="https://datatracker.ietf.org/doc/html/rfc2119"><cite>Key words for use in RFCs to Indicate Requirement Levels</cite></a>. March 1997. Best Current Practice. URL: <a href="https://datatracker.ietf.org/doc/html/rfc2119">https://datatracker.ietf.org/doc/html/rfc2119</a>
    <dt id="biblio-sparql11-protocol">[SPARQL11-PROTOCOL]
    <dd>Lee Feigenbaum; et al. <a href="https://w3c.github.io/sparql-protocol/spec/"><cite>SPARQL 1.1 Protocol</cite></a>. URL: <a href="https://w3c.github.io/sparql-protocol/spec/">https://w3c.github.io/sparql-protocol/spec/</a>
+   <dt id="biblio-sparql11-query">[SPARQL11-QUERY]
+   <dd>Steven Harris; Andy Seaborne. <a href="https://w3c.github.io/sparql-query/spec/"><cite>SPARQL 1.1 Query Language</cite></a>. URL: <a href="https://w3c.github.io/sparql-query/spec/">https://w3c.github.io/sparql-query/spec/</a>
+   <dt id="biblio-sparql11-results-csv-tsv">[SPARQL11-RESULTS-CSV-TSV]
+   <dd>Andy Seaborne. <a href="https://w3c.github.io/sparql-results-csv-tsv/spec/"><cite>SPARQL 1.1 Query Results CSV and TSV Formats</cite></a>. URL: <a href="https://w3c.github.io/sparql-results-csv-tsv/spec/">https://w3c.github.io/sparql-results-csv-tsv/spec/</a>
    <dt id="biblio-sparql11-results-json">[SPARQL11-RESULTS-JSON]
    <dd>Andy Seaborne. <a href="https://w3c.github.io/sparql-results-json/spec/"><cite>SPARQL 1.1 Query Results JSON Format</cite></a>. URL: <a href="https://w3c.github.io/sparql-results-json/spec/">https://w3c.github.io/sparql-results-json/spec/</a>
   </dl>
-  <h3 class="no-num no-ref heading settled" id="informative"><span class="content">Informative References</span><a class="self-link" href="#informative"></a></h3>
-  <dl>
-   <dt id="biblio-sparql11-query">[SPARQL11-QUERY]
-   <dd>Steven Harris; Andy Seaborne. <a href="https://w3c.github.io/sparql-query/spec/"><cite>SPARQL 1.1 Query Language</cite></a>. URL: <a href="https://w3c.github.io/sparql-query/spec/">https://w3c.github.io/sparql-query/spec/</a>
-  </dl>
+  <h2 class="no-num no-ref heading settled" id="issues-index"><span class="content">Issues Index</span><a class="self-link" href="#issues-index"></a></h2>
+  <div style="counter-reset:issue">
+   <div class="issue"> The <code>http://www.w3.org/ns/sparql-incremental#</code> namespace needs to be registered. <a class="issue-return" href="#issue-275ce785" title="Jump to section">↵</a></div>
+  </div>
 <script>/* Boilerplate: script-dom-helper */
 "use strict";
 function query(sel) { return document.querySelector(sel); }
@@ -3000,16 +2999,20 @@ function parseHTML(markup) {
 "use strict";
 {
 let dfnPanelData = {
-"143aa2e1": {"dfnID":"143aa2e1","dfnText":"event stream","external":true,"refSections":[{"refs":[{"id":"ref-for-event-stream"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-event-stream\u2460"}],"title":"3. Terminology"},{"refs":[{"id":"ref-for-event-stream\u2461"}],"title":"5.4. Overview"}],"url":"https://html.spec.whatwg.org/multipage/#event-stream"},
-"7cae59ba": {"dfnID":"7cae59ba","dfnText":"SPARQL Protocol","external":true,"refSections":[{"refs":[{"id":"ref-for-sparql-protocol"},{"id":"ref-for-sparql-protocol\u2460"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-sparql-protocol\u2461"}],"title":"5.4. Overview"}],"url":"https://www.w3.org/TR/sparql11-protocol/#sparql-protocol"},
-"a82e39eb": {"dfnID":"a82e39eb","dfnText":"SPARQL Results JSON","external":true,"refSections":[{"refs":[{"id":"ref-for-sparql-results-json"}],"title":"1. Introduction"}],"url":"https://www.w3.org/TR/sparql11-results-json/#sparql-results-json"},
+"11dca5a8": {"dfnID":"11dca5a8","dfnText":"SPARQL Results XML","external":true,"refSections":[{"refs":[{"id":"ref-for-sparql-results-xml"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-sparql-results-xml\u2460"}],"title":"2.4.1. initial Event"},{"refs":[{"id":"ref-for-sparql-results-xml\u2461"}],"title":"2.4.3. update Event"}],"url":"https://www.w3.org/TR/sparql11-results-xml/#sparql-results-xml"},
+"143aa2e1": {"dfnID":"143aa2e1","dfnText":"event stream","external":true,"refSections":[{"refs":[{"id":"ref-for-event-stream"}],"title":"1. Introduction"}],"url":"https://html.spec.whatwg.org/multipage/#event-stream"},
+"3a60568d": {"dfnID":"3a60568d","dfnText":"SPARQL Query","external":true,"refSections":[{"refs":[{"id":"ref-for-sparql-query"}],"title":"1.1. Terminology"}],"url":"https://www.w3.org/TR/sparql11-query/#sparql-query"},
+"5019ab56": {"dfnID":"5019ab56","dfnText":"SPARQL Results CSV","external":true,"refSections":[{"refs":[{"id":"ref-for-sparql-results-csv"}],"title":"2.5. Events CSV and TSV"},{"refs":[{"id":"ref-for-sparql-results-csv\u2460"}],"title":"2.5.1. initial Event"}],"url":"https://www.w3.org/TR/sparql11-results-csv-tsv/#sparql-results-csv"},
+"785bade8": {"dfnID":"785bade8","dfnText":"SPARQL Results TSV","external":true,"refSections":[{"refs":[{"id":"ref-for-sparql-results-tsv"},{"id":"ref-for-sparql-results-tsv\u2460"}],"title":"2.5. Events CSV and TSV"},{"refs":[{"id":"ref-for-sparql-results-tsv\u2461"}],"title":"2.5.1. initial Event"}],"url":"https://www.w3.org/TR/sparql11-results-csv-tsv/#sparql-results-tsv"},
+"7cae59ba": {"dfnID":"7cae59ba","dfnText":"SPARQL Protocol","external":true,"refSections":[{"refs":[{"id":"ref-for-sparql-protocol"},{"id":"ref-for-sparql-protocol\u2460"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-sparql-protocol\u2461"}],"title":"1.1. Terminology"}],"url":"https://www.w3.org/TR/sparql11-protocol/#sparql-protocol"},
+"a82e39eb": {"dfnID":"a82e39eb","dfnText":"SPARQL Results JSON","external":true,"refSections":[{"refs":[{"id":"ref-for-sparql-results-json"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-sparql-results-json\u2460"}],"title":"2.3.1. initial Event"},{"refs":[{"id":"ref-for-sparql-results-json\u2461"}],"title":"2.3.3. update Event"}],"url":"https://www.w3.org/TR/sparql11-results-json/#sparql-results-json"},
 "b1247b84": {"dfnID":"b1247b84","dfnText":"SPARQL Protocol service","external":true,"refSections":[{"refs":[{"id":"ref-for-sparql-protocol-service"}],"title":"1. Introduction"}],"url":"https://www.w3.org/TR/sparql11-protocol/#sparql-protocol-service"},
-"c5450140": {"dfnID":"c5450140","dfnText":"server-sent events","external":true,"refSections":[{"refs":[{"id":"ref-for-server-sent-events"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-server-sent-events\u2460"}],"title":"3. Terminology"},{"refs":[{"id":"ref-for-server-sent-events\u2461"}],"title":"5.4. Overview"}],"url":"https://html.spec.whatwg.org/multipage/#server-sent-events"},
-"checksum": {"dfnID":"checksum","dfnText":"Checksum","external":false,"refSections":[],"url":"#checksum"},
-"initial-event": {"dfnID":"initial-event","dfnText":"Initial event","external":false,"refSections":[],"url":"#initial-event"},
-"sse-result-stream": {"dfnID":"sse-result-stream","dfnText":"SSE result stream","external":false,"refSections":[],"url":"#sse-result-stream"},
-"up-to-date-event": {"dfnID":"up-to-date-event","dfnText":"Up-to-date event","external":false,"refSections":[],"url":"#up-to-date-event"},
-"update-event": {"dfnID":"update-event","dfnText":"Update event","external":false,"refSections":[],"url":"#update-event"},
+"c5450140": {"dfnID":"c5450140","dfnText":"server-sent events","external":true,"refSections":[{"refs":[{"id":"ref-for-server-sent-events"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-server-sent-events\u2460"}],"title":"2.1. Content Negotiation"}],"url":"https://html.spec.whatwg.org/multipage/#server-sent-events"},
+"error": {"dfnID":"error","dfnText":"error","external":false,"refSections":[],"url":"#error"},
+"initial": {"dfnID":"initial","dfnText":"initial","external":false,"refSections":[],"url":"#initial"},
+"processing": {"dfnID":"processing","dfnText":"processing","external":false,"refSections":[],"url":"#processing"},
+"up-to-date": {"dfnID":"up-to-date","dfnText":"up-to-date","external":false,"refSections":[],"url":"#up-to-date"},
+"update": {"dfnID":"update","dfnText":"update","external":false,"refSections":[],"url":"#update"},
 };
 
 document.addEventListener("DOMContentLoaded", ()=>{
@@ -3402,7 +3405,11 @@ let refsData = {
 "https://html.spec.whatwg.org/multipage/#server-sent-events": {"displayText":"server-sent events","export":true,"for_":[],"level":"","normative":true,"shortname":"html","spec":"html","status":"anchor-block","text":"server-sent events","type":"dfn","url":"https://html.spec.whatwg.org/multipage/#server-sent-events"},
 "https://www.w3.org/TR/sparql11-protocol/#sparql-protocol": {"displayText":"SPARQL Protocol","export":true,"for_":[],"level":"","normative":true,"shortname":"sparql11-protocol","spec":"sparql11-protocol","status":"anchor-block","text":"sparql protocol","type":"dfn","url":"https://www.w3.org/TR/sparql11-protocol/#sparql-protocol"},
 "https://www.w3.org/TR/sparql11-protocol/#sparql-protocol-service": {"displayText":"SPARQL Protocol service","export":true,"for_":[],"level":"","normative":true,"shortname":"sparql11-protocol","spec":"sparql11-protocol","status":"anchor-block","text":"sparql protocol service","type":"dfn","url":"https://www.w3.org/TR/sparql11-protocol/#sparql-protocol-service"},
+"https://www.w3.org/TR/sparql11-query/#sparql-query": {"displayText":"SPARQL Query","export":true,"for_":[],"level":"","normative":true,"shortname":"sparql11-query","spec":"sparql11-query","status":"anchor-block","text":"sparql query","type":"dfn","url":"https://www.w3.org/TR/sparql11-query/#sparql-query"},
+"https://www.w3.org/TR/sparql11-results-csv-tsv/#sparql-results-csv": {"displayText":"SPARQL Results CSV","export":true,"for_":[],"level":"","normative":true,"shortname":"sparql11-results-csv-tsv","spec":"sparql11-results-csv-tsv","status":"anchor-block","text":"sparql results csv","type":"dfn","url":"https://www.w3.org/TR/sparql11-results-csv-tsv/#sparql-results-csv"},
+"https://www.w3.org/TR/sparql11-results-csv-tsv/#sparql-results-tsv": {"displayText":"SPARQL Results TSV","export":true,"for_":[],"level":"","normative":true,"shortname":"sparql11-results-csv-tsv","spec":"sparql11-results-csv-tsv","status":"anchor-block","text":"sparql results tsv","type":"dfn","url":"https://www.w3.org/TR/sparql11-results-csv-tsv/#sparql-results-tsv"},
 "https://www.w3.org/TR/sparql11-results-json/#sparql-results-json": {"displayText":"SPARQL Results JSON","export":true,"for_":[],"level":"","normative":true,"shortname":"sparql11-results-json","spec":"sparql11-results-json","status":"anchor-block","text":"sparql results json","type":"dfn","url":"https://www.w3.org/TR/sparql11-results-json/#sparql-results-json"},
+"https://www.w3.org/TR/sparql11-results-xml/#sparql-results-xml": {"displayText":"SPARQL Results XML","export":true,"for_":[],"level":"","normative":true,"shortname":"sparql11-results-xml","spec":"sparql11-results-xml","status":"anchor-block","text":"sparql results xml","type":"dfn","url":"https://www.w3.org/TR/sparql11-results-xml/#sparql-results-xml"},
 };
 
 function mkRefHint(link, ref) {
