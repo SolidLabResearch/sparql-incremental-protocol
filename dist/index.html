@@ -1490,7 +1490,7 @@ Possible extra rowspan handling
 </style>
   <meta content="Bikeshed version 3f621ba99, updated Mon Jul 28 15:38:36 2025 -0700" name="generator">
   <link href="_ORCHESTRATOR_CURRENT_BUILD_FULL_LINK_" rel="canonical">
-  <meta content="ca82dac5b44b16d1f102c0951add469852e8cd1e" name="revision">
+  <meta content="8a32e50f46fae888f00a29d893e51e659847a1da" name="revision">
   <meta content="dark light" name="color-scheme">
 <style>/* Boilerplate: style-autolinks */
 .css.css, .property.property, .descriptor.descriptor {
@@ -2055,7 +2055,7 @@ dfn > a.self-link::before      { content: "#"; }
 </p>
    <h1 class="p-name no-ref" id="title">SPARQL 1.1 Incremental Protocol</h1>
    <h2 class="no-num no-toc no-ref heading settled" id="profile-and-date"><span class="content">Living Document,
-    <time class="dt-updated" datetime="2025-11-24">24 November 2025</time></span></h2>
+    <time class="dt-updated" datetime="2025-11-25">25 November 2025</time></span></h2>
    <div data-fill-with="spec-metadata">
     <dl>
      <dt>Previous Versions:
@@ -2071,7 +2071,7 @@ dfn > a.self-link::before      { content: "#"; }
    <p class="copyright" data-fill-with="copyright"><a href="http://creativecommons.org/publicdomain/zero/1.0/" rel="license"><img alt="CC0" height="15" src="https://licensebuttons.net/p/zero/1.0/80x15.png" width="80"></a>
 To the extent possible under law, the editors have waived all copyright
 and related or neighboring rights to this work.
-In addition, as of 24 November 2025,
+In addition, as of 25 November 2025,
 the editors have made this specification available under the
 <a href="https://www.openwebfoundation.org/the-agreements/the-owf-1-0-agreements-granted-claims/owfa-1-0" rel="license">Open Web Foundation Agreement Version 1.0</a>,
 which is available at https://www.openwebfoundation.org/the-agreements/the-owf-1-0-agreements-granted-claims/owfa-1-0.
@@ -2129,12 +2129,7 @@ Parts of this work may be from another specification document.  If so, those par
        <ol class="toc">
         <li><a href="#rdf-initial"><span class="secno">2.6.1</span> <span class="content"><code>initial</code> Event</span></a>
         <li><a href="#rdf-processing"><span class="secno">2.6.2</span> <span class="content"><code>processing</code> Event</span></a>
-        <li>
-         <a href="#rdf-update"><span class="secno">2.6.3</span> <span class="content"><code>update</code> Event</span></a>
-         <ol class="toc">
-          <li><a href="#rdf-update-dataset"><span class="secno">2.6.3.1</span> <span class="content">Dataset Formats (TriG, N-Quads, JSON-LD)</span></a>
-          <li><a href="#rdf-update-triples"><span class="secno">2.6.3.2</span> <span class="content">Triple Formats (Turtle, N-Triples, RDF/XML)</span></a>
-         </ol>
+        <li><a href="#rdf-update"><span class="secno">2.6.3</span> <span class="content"><code>update</code> Event</span></a>
         <li><a href="#rdf-up-to-date"><span class="secno">2.6.4</span> <span class="content"><code>up-to-date</code> Event</span></a>
         <li><a href="#rdf-error"><span class="secno">2.6.5</span> <span class="content"><code>error</code> Event</span></a>
        </ol>
@@ -2463,30 +2458,18 @@ data: 500,"Internal Server Error: Query execution timeout"
    <h3 class="heading settled" data-level="2.6" id="events-rdf"><span class="secno">2.6. </span><span class="content">Events RDF</span><a class="self-link" href="#events-rdf"></a></h3>
    <p>This section defines the RDF serialization for the incremental events.
 This serialization is used when the client negotiates an RDF media type (e.g., <code>text/turtle</code>, <code>application/trig</code>, <code>application/ld+json</code>).
+It is applicable only to <code>CONSTRUCT</code> and <code>DESCRIBE</code> queries, which return an RDF Graph.
 The <code>event</code> field of the SSE message corresponds to the event type defined in <a href="#events-semantics">§ 2.2 Events Semantics</a>.
 The <code>data</code> field contains the RDF payload serialized in the negotiated format.</p>
    <p>The incremental protocol terms are defined in the namespace <code>http://www.w3.org/ns/sparql-incremental#</code> (prefix <code>sip</code>).</p>
    <h4 class="heading settled" data-level="2.6.1" id="rdf-initial"><span class="secno">2.6.1. </span><span class="content"><code>initial</code> Event</span><a class="self-link" href="#rdf-initial"></a></h4>
-   <p>The <code>initial</code> event payload contains the initial result.</p>
-   <ul>
-    <li data-md>
-     <p>For <code>CONSTRUCT</code> or <code>DESCRIBE</code> queries, the payload is the resulting RDF Graph.</p>
-    <li data-md>
-     <p>For <code>SELECT</code> queries, the payload is the result set represented in RDF using the <a href="https://www.w3.org/TR/rdf-sparql-json-res/#rdf-result-set-vocabulary">SPARQL 1.1 Result Set Vocabulary</a> (prefix <code>rs</code>).</p>
-   </ul>
-   <div class="example" id="example-50ecd7d8">
-    <a class="self-link" href="#example-50ecd7d8"></a>
+   <p>The <code>initial</code> event payload contains the complete RDF Graph result.</p>
+   <div class="example" id="example-1a9a495a">
+    <a class="self-link" href="#example-1a9a495a"></a>
 
 <pre>event: initial
-data: @prefix rs: &lt;http://www.w3.org/2001/sw/DataAccess/tests/result-set#> .
 data: @prefix : &lt;http://example.org/> .
-data:
-data: [] a rs:ResultSet ;
-data:    rs:resultVariable "book", "title" ;
-data:    rs:solution [
-data:      rs:binding [ rs:variable "book" ; rs:value :book1 ] ;
-data:      rs:binding [ rs:variable "title" ; rs:value "SPARQL Tutorial" ]
-data:    ] .
+data: :book1 :title "SPARQL Tutorial" .
 </pre>
    </div>
    <h4 class="heading settled" data-level="2.6.2" id="rdf-processing"><span class="secno">2.6.2. </span><span class="content"><code>processing</code> Event</span><a class="self-link" href="#rdf-processing"></a></h4>
@@ -2504,27 +2487,7 @@ data:    sip:timestamp "2024-11-24T10:00:00Z"^^xsd:dateTime .
    </div>
    <h4 class="heading settled" data-level="2.6.3" id="rdf-update"><span class="secno">2.6.3. </span><span class="content"><code>update</code> Event</span><a class="self-link" href="#rdf-update"></a></h4>
    <p>The <code>update</code> event payload conveys additions and deletions.
-The representation depends on whether the negotiated RDF format supports multiple graphs (Datasets) or only a single graph (Triples).</p>
-   <h5 class="heading settled" data-level="2.6.3.1" id="rdf-update-dataset"><span class="secno">2.6.3.1. </span><span class="content">Dataset Formats (TriG, N-Quads, JSON-LD)</span><a class="self-link" href="#rdf-update-dataset"></a></h5>
-   <p>If the format supports datasets, the additions and deletions MUST be placed in named graphs identified by <code>sip:additions</code> and <code>sip:deletions</code>.</p>
-   <div class="example" id="example-defe8a31">
-    <a class="self-link" href="#example-defe8a31"></a>
-
-<pre>event: update
-data: @prefix sip: &lt;http://www.w3.org/ns/sparql-incremental#> .
-data: @prefix : &lt;http://example.org/> .
-data:
-data: sip:additions {
-data:   :book2 :title "The Semantic Web" .
-data: }
-data:
-data: sip:deletions {
-data:   :book1 :title "SPARQL Tutorial" .
-data: }
-</pre>
-   </div>
-   <h5 class="heading settled" data-level="2.6.3.2" id="rdf-update-triples"><span class="secno">2.6.3.2. </span><span class="content">Triple Formats (Turtle, N-Triples, RDF/XML)</span><a class="self-link" href="#rdf-update-triples"></a></h5>
-   <p>If the format only supports a single graph, the additions and deletions MUST be described using standard RDF Reification.
+The additions and deletions MUST be described using standard RDF Reification.
 The <code>sip:Update</code> instance links to the reified statements via <code>sip:additions</code> and <code>sip:deletions</code>.</p>
    <div class="example" id="example-98e27c8f">
     <a class="self-link" href="#example-98e27c8f"></a>
@@ -2545,6 +2508,7 @@ data:      rdf:subject :book1 ; rdf:predicate :title ; rdf:object "SPARQL Tutori
 data:    ] .
 </pre>
    </div>
+   <p class="note" role="note"><span class="marker">NOTE:</span> A future version of this specification will adopt the RDF 1.2 terminology of <em>RDF terms</em> and will use RDF 1.2 quoted triples for describing additions and deletions.</p>
    <h4 class="heading settled" data-level="2.6.4" id="rdf-up-to-date"><span class="secno">2.6.4. </span><span class="content"><code>up-to-date</code> Event</span><a class="self-link" href="#rdf-up-to-date"></a></h4>
    <p>The <code>up-to-date</code> event payload contains an instance of <code>sip:UpToDate</code>.</p>
    <div class="example" id="example-b90daadb">

@@ -365,6 +365,7 @@ Events RDF {#events-rdf}
 
 This section defines the RDF serialization for the incremental events.
 This serialization is used when the client negotiates an RDF media type (e.g., `text/turtle`, `application/trig`, `application/ld+json`).
+It is applicable only to `CONSTRUCT` and `DESCRIBE` queries, which return an RDF Graph.
 The `event` field of the SSE message corresponds to the event type defined in [[#events-semantics]].
 The `data` field contains the RDF payload serialized in the negotiated format.
 
@@ -372,22 +373,13 @@ The incremental protocol terms are defined in the namespace `http://www.w3.org/n
 
 ### `initial` Event ### {#rdf-initial}
 
-The `initial` event payload contains the initial result.
-*   For `CONSTRUCT` or `DESCRIBE` queries, the payload is the resulting RDF Graph.
-*   For `SELECT` queries, the payload is the result set represented in RDF using the [SPARQL 1.1 Result Set Vocabulary](https://www.w3.org/TR/rdf-sparql-json-res/#rdf-result-set-vocabulary) (prefix `rs`).
+The `initial` event payload contains the complete RDF Graph result.
 
 <div class="example">
 ```
 event: initial
-data: @prefix rs: <http://www.w3.org/2001/sw/DataAccess/tests/result-set#> .
 data: @prefix : <http://example.org/> .
-data:
-data: [] a rs:ResultSet ;
-data:    rs:resultVariable "book", "title" ;
-data:    rs:solution [
-data:      rs:binding [ rs:variable "book" ; rs:value :book1 ] ;
-data:      rs:binding [ rs:variable "title" ; rs:value "SPARQL Tutorial" ]
-data:    ] .
+data: :book1 :title "SPARQL Tutorial" .
 ```
 </div>
 
@@ -409,31 +401,7 @@ data:    sip:timestamp "2024-11-24T10:00:00Z"^^xsd:dateTime .
 ### `update` Event ### {#rdf-update}
 
 The `update` event payload conveys additions and deletions.
-The representation depends on whether the negotiated RDF format supports multiple graphs (Datasets) or only a single graph (Triples).
-
-#### Dataset Formats (TriG, N-Quads, JSON-LD) #### {#rdf-update-dataset}
-
-If the format supports datasets, the additions and deletions MUST be placed in named graphs identified by `sip:additions` and `sip:deletions`.
-
-<div class="example">
-```
-event: update
-data: @prefix sip: <http://www.w3.org/ns/sparql-incremental#> .
-data: @prefix : <http://example.org/> .
-data:
-data: sip:additions {
-data:   :book2 :title "The Semantic Web" .
-data: }
-data:
-data: sip:deletions {
-data:   :book1 :title "SPARQL Tutorial" .
-data: }
-```
-</div>
-
-#### Triple Formats (Turtle, N-Triples, RDF/XML) #### {#rdf-update-triples}
-
-If the format only supports a single graph, the additions and deletions MUST be described using standard RDF Reification.
+The additions and deletions MUST be described using standard RDF Reification.
 The `sip:Update` instance links to the reified statements via `sip:additions` and `sip:deletions`.
 
 <div class="example">
@@ -454,6 +422,8 @@ data:      rdf:subject :book1 ; rdf:predicate :title ; rdf:object "SPARQL Tutori
 data:    ] .
 ```
 </div>
+
+NOTE: A future version of this specification will adopt the RDF 1.2 terminology of *RDF terms* and will use RDF 1.2 quoted triples for describing additions and deletions.
 
 ### `up-to-date` Event ### {#rdf-up-to-date}
 
