@@ -70,7 +70,10 @@ This parameter is **not** part of HTTP content negotiation; it is interpreted ex
 
 Events Semantics {#events-semantics}
 --------------------------------
-The SSE event stream consists of the following event types. The `event` field of the Server-Sent Event MUST be one of these values.
+The SSE event stream consists of the following event types.
+Implementations MUST support these event types.
+Implementations MAY emit additional event types not defined in this specification.
+The `id` field of the Server-Sent Event MAY be supported by the implementation.
 
 : <dfn noexport>initial</dfn>
 ::  This event conveys the initial state of the query results.
