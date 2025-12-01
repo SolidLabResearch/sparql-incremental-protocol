@@ -58,6 +58,7 @@ SPARQL Incremental Protocol {#protocol}
 This sparql protocol only changes two aspects of the SPARQL Protocol:
 1. Content negotiation to select the SSE-based incremental result format.
 2. The body of the success response format itself, which is now a stream of SSE events.
+3. The service description to advertise support for this protocol extension.
 
 Content Negotiation {#content-negotiation}
 ------------------------------------------
@@ -455,6 +456,30 @@ data:
 data: [] a sip:Error ;
 data:    sip:status 500 ;
 data:    sip:statusText "Internal Server Error: Query execution timeout" .
+```
+</div>
+
+Service Description {#service-description}
+---------------------------
+Endpoints implementing this extension SHOULD advertise their support for the SPARQL 1.1 Incremental Protocol through the SPARQL Service Description vocabulary.
+Concretely, an endpoint MAY assert the feature [sip:incrementalProtocol](#incrementalProtocol) on its [sd:Service](https://www.w3.org/TR/sparql11-service-description/#sd-Service) description, MAY type the service as a [sip:IncrementalService](#IncrementalService) (making it an [=Incremental SPARQL Service=]), and MAY provide the incremental metadata defined in [[#sip-vocabulary]].
+
+<div class="example">
+```turtle
+@prefix sd:  <http://www.w3.org/ns/sparql-service-description#> .
+@prefix sip: <https://www.w3.org/ns/sparql-incremental#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sd:Service, sip:IncrementalService ;
+   sd:endpoint <https://example.org/sparql> ;
+
+   # Advertise incremental protocol support
+   sd:feature sip:incrementalProtocol ;
+
+   # Additional incremental metadata
+   sip:streamingEndpoint <https://example.org/sparql/stream> ;
+   sip:resultFormat "text/event-stream+sparql-results+json" ;
+   sip:supportsLastEventID true .
 ```
 </div>
 
