@@ -458,3 +458,89 @@ data:    sip:statusText "Internal Server Error: Query execution timeout" .
 ```
 </div>
 
+Vocabulary {#sip-vocabulary}
+============================
+The SPARQL 1.1 Incremental Protocol vocabulary is defined in the `sip:` namespace (`https://www.w3.org/ns/sparql-incremental#`). 
+The following terms are used in this specification.
+
+Classes {#sip-vocabulary-classes}
+---------------------------
+
+### sip:IncrementalService ### {#IncrementalService}
+An instance of `sip:IncrementalService` indicates that the service supports the SPARQL 1.1 Incremental Protocol.
+
+**type:** [rdfs:Class](https://www.w3.org/TR/rdf-schema/#ch_class)
+
+### sip:Processing ### {#Processing}
+The class of resources signalling that the [=Incremental SPARQL Service=] is processing updates to the underlying data.
+
+**type:** [rdfs:Class](https://www.w3.org/TR/rdf-schema/#ch_class)
+
+### sip:Update ### {#Update}
+The class of resources that describe incremental changes to the results via additions and deletions.
+
+**type:** [rdfs:Class](https://www.w3.org/TR/rdf-schema/#ch_class)
+
+### sip:UpToDate ### {#UpToDate}
+The class of resources indicating that the [=Incremental SPARQL Service=] has processed all updates to the underlying data.
+
+**type:** [rdfs:Class](https://www.w3.org/TR/rdf-schema/#ch_class)
+
+### sip:Error ### {#Error}
+The class of resources conveying terminal stream errors emitted after a stream has started.
+
+**type:** [rdfs:Class](https://www.w3.org/TR/rdf-schema/#ch_class)
+
+Properties {#sip-vocabulary-properties}
+---------------------------
+
+### sip:incrementalProtocol ### {#incrementalProtocol}
+Feature IRI advertised on a [sd:Service](https://www.w3.org/TR/sparql11-service-description/#sd-Service) to signal support for the SPARQL 1.1 Incremental Protocol.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
+**domain:** [sd:Service](https://www.w3.org/TR/sparql11-service-description/#sd-Service)
+
+### sip:streamingEndpoint ### {#streamingEndpoint}
+Relates a [sd:Service](https://www.w3.org/TR/sparql11-service-description/#sd-Service) to the IRI of the streaming endpoint that serves incremental results using the SPARQL 1.1 Incremental Protocol.
+
+**type:** [owl:InverseFunctionalProperty](https://www.w3.org/TR/owl-ref/#InverseFunctionalProperty-def)<br>
+**domain:** [sd:Service](https://www.w3.org/TR/sparql11-service-description/#sd-Service)
+
+### sip:resultFormat ### {#resultFormat}
+Relates a [sd:Service](https://www.w3.org/TR/sparql11-service-description/#sd-Service) to the serialization used for incremental results (e.g., `text/event-stream+sparql-results+json`).
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
+**domain:** [sd:Service](https://www.w3.org/TR/sparql11-service-description/#sd-Service)<br>
+**range:** [http://www.w3.org/ns/formats/Format](https://www.w3.org/ns/formats/Format)
+
+### sip:supportsLastEventID ### {#supportsLastEventID}
+Relates a [sd:Service](https://www.w3.org/TR/sparql11-service-description/#sd-Service) to a boolean value indicating whether the [=Incremental SPARQL Service=] supports the `Last-Event-ID` mechanism of Server-Sent Events for resuming streams.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
+**domain:** [sd:Service](https://www.w3.org/TR/sparql11-service-description/#sd-Service)<br>
+**range:** [xsd:boolean](https://www.w3.org/TR/xmlschema11-2/#boolean)
+
+### sip:additions ### {#additions}
+Relates a [sip:Update](#Update) instance to reified statements describing triples that were added to the result.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)
+
+### sip:deletions ### {#deletions}
+Relates a [sip:Update](#Update) instance to reified statements describing triples that were removed from the result.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)
+
+### sip:timestamp ### {#timestamp}
+Records the [xsd:dateTime](https://www.w3.org/TR/xmlschema11-2/#dateTime) at which the [=Incremental SPARQL Service=] is up to date or processing a specific change, used on [sip:Processing](#Processing) and [sip:UpToDate](#UpToDate).
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)
+
+### sip:status ### {#status}
+Captures the HTTP status code associated with a [sip:Error](#Error) event payload.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)
+
+### sip:statusText ### {#statusText}
+Provides a textual explanation associated with a [sip:Error](#Error) status code.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)
