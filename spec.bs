@@ -4,7 +4,7 @@ Shortname: sparql-1-1-incremental-protocol
 Level: none
 Status: LD
 Editor: Maarten Vandenbrande, Ghent University - imec http://idlab.ugent.be/, maarten.vandenbrande@ugent.be
-Abstract: This document defines an extension to the SPARQL 1.1 Protocol that enables incremental delivery of SPARQL query results over Server-Sent Events (SSE). Instead of a single response, the server emits a stream of events that convey an initial complete result set followed by incremental updates and explicit "up-to-date" signals. This extension is intended for use by incremental view maintenance (IVM) engines and other systems that require low-latency maintenance of SPARQL query results under updates.
+Abstract: This document defines an extension to the SPARQL 1.1 Protocol that enables incremental delivery of SPARQL query results over Server-Sent Events. Instead of a single response, the service emits a stream of events that convey an initial query results followed by incremental updates and explicit "up-to-date" signals. This extension is intended for use by incremental view maintenance (IVM) engines and other systems that require low-latency maintenance of SPARQL query results under updates.
 Markup Shorthands: markdown yes, css no
 Canonical URL: _ORCHESTRATOR_CURRENT_BUILD_FULL_LINK_
 Previous Version: _ORCHESTRATOR_PREVIOUS_BUILD_FULL_LINK_
@@ -13,7 +13,6 @@ Local Boilerplate: logo yes
 
 <pre class="anchors">
 spec: SPARQL11-QUERY; urlPrefix: https://www.w3.org/TR/sparql11-query/#
-    type: dfn; text: solution sequence
     type: dfn; text: SPARQL Query
 spec: SPARQL11-PROTOCOL; urlPrefix: https://www.w3.org/TR/sparql11-protocol/#
     type: dfn; text: SPARQL Protocol
@@ -27,43 +26,85 @@ spec: SPARQL11-RESULTS-CSV-TSV; urlPrefix: https://www.w3.org/TR/sparql11-result
     type: dfn; text: SPARQL Results TSV
 spec: HTML; urlPrefix: https://html.spec.whatwg.org/multipage/#
     type: dfn; text: server-sent events
-    type: dfn; text: event stream
 </pre>
 
 Introduction {#intro}
 =====================
 The [=SPARQL Protocol=] defines how clients issue SPARQL queries and receive results over HTTP.
-In its standard form, each query produces a single response containing the complete result set, serialized using formats such as [=SPARQL Results JSON=] or [=SPARQL Results XML=].
+In its standard form, each query produces a single response containing the query results, serialized using formats such as [=SPARQL Results JSON=] or [=SPARQL Results XML=].
 
-For applications that maintain long-lived queries over changing data — such as incremental view maintenance (IVM) engines, live dashboards, and stream processors — repeatedly reissuing queries and re-fetching full results is inefficient and adds latency.
+For applications that maintain long-lived queries over changing data, repeatedly reissuing queries and re-fetching full results is inefficient and adds latency.
 
-This specification defines an extension to the [=SPARQL Protocol=] that allows a [=SPARQL Protocol service=] to deliver results as a [=server-sent events=] [=event stream=].
+This specification defines an extension to the [=SPARQL Protocol=] that allows a [=SPARQL Protocol service=] to deliver results as an [=Incremental Result Stream=] using [=server-sent events=].
 Instead of returning a single result document, the service emits:
 
-* an `initial` event containing a complete result set.
+* an `initial` event containing the complete results at that time.
 * zero or more `processing` event indicating that the service is working on new changes.
 * zero or more `update` events conveying incremental additions and deletions.
 * one or more `up-to-date` events indicating that, at the moment of emission, the service has processed all known changes for the query.
 * zero or one `error` event indicating that an error has occurred, after which no further events will be sent.
 
-This version of the specification normatively defines JSON-based and XML-based serializations over SSE result streams.
+This version of the specification normatively defines different serializations for query results over [=server-sent events=].
 
 Terminology {#terminology}
 --------------------------
-We use the terms specified in the [=SPARQL Protocol=] and [=SPARQL Query=] specifications. and additionally define:
-* **Incremental SPARQL Query**: A SPARQL query that is intended to be maintained incrementally over time as the underlying data changes.
+We use the terms specified in the [=SPARQL Protocol=] and [=SPARQL Query=] specifications, and additionally define:
+* <dfn>Incremental SPARQL Query</dfn>: A SPARQL query that is intended to be maintained incrementally over time as the underlying data changes.
+* <dfn>Incremental SPARQL Service</dfn>: A SPARQL service advertising `sip:incrementalProtocol` (typed as `sip:IncrementalService`) that exposes incremental results. Consisting of additions and deletions over time updating the results of [=Incremental SPARQL Queries=].
+* <dfn>Incremental Result Stream</dfn>: The [=server-sent events=] stream for a single query that carries the `initial`, `processing`, `update`, `up-to-date`, and `error` events defined in this specification.
+
+Namespaces {#namespaces}
+------------------------
+The following namespace prefixes are used throughout this document.
+
+<table class="complex">
+  <thead>
+    <tr>
+      <th>Prefix &nbsp;&nbsp;&nbsp;&nbsp;</th>
+      <th>IRI</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`sip:`</td>
+      <td>`https://www.w3.org/ns/sparql-incremental#`</td>
+    </tr>
+    <tr>
+      <td>`sd:`</td>
+      <td>`http://www.w3.org/ns/sparql-service-description#`</td>
+    </tr>
+    <tr>
+      <td>`xsd:`</td>
+      <td>`http://www.w3.org/2001/XMLSchema#`</td>
+    </tr>
+    <tr>
+      <td>`rdfs:`</td>
+      <td>`http://www.w3.org/2000/01/rdf-schema#`</td>
+    </tr>
+    <tr>
+      <td>`rdf:`</td>
+      <td>`http://www.w3.org/1999/02/22-rdf-syntax-ns#`</td>
+    </tr>
+    <tr>
+      <td>`owl:`</td>
+      <td>`http://www.w3.org/2002/07/owl#`</td>
+    </tr>
+  </tbody>
+</table>
+
+ISSUE: The `http://www.w3.org/ns/sparql-incremental#` namespace needs to be registered.
 
 SPARQL Incremental Protocol {#protocol}
 ===========================
-This sparql protocol only changes two aspects of the SPARQL Protocol:
-1. Content negotiation to select the SSE-based incremental result format.
-2. The body of the success response format itself, which is now a stream of SSE events.
+This protocol only changes three aspects of the [=SPARQL Protocol=]:
+1. Content negotiation to select the [=server-sent events=]-based incremental result format.
+2. The body of the success response format itself, which is now a [=server-sent events=] stream.
 3. The service description to advertise support for this protocol extension.
 
 Content Negotiation {#content-negotiation}
 ------------------------------------------
-To request incremental results over SSE, the client MUST include the `text/event-stream` media type in the `Accept` header as per the requirements for [=server-sent events=] in [[!HTML]].
-By default, the the server MUST respond with the JSON-based serialization (see [[#events-json]]).
+To request incremental results over [=server-sent events=], the client MUST include the `text/event-stream` media type in the `Accept` header as per the requirements for [=server-sent events=] in [[!HTML]].
+By default, the the [=Incremental SPARQL Service=] MUST respond with the JSON-based serialization (see [[#events-json]]) for binding and boolean results and the RDF serialization (see [[#events-rdf]]) for graph results.
 This is to have the best compatibility with the EventSource API in web browsers, where JSON is the most commonly supported format.
 To support other serializations, the client MAY add the `Accept` header string to a `accept` HTTP query string parameter of the request.
 In case of a URL-encoded POST requests, the `accept` parameter MUST be included in the body of the request.
@@ -71,47 +112,44 @@ This parameter is **not** part of HTTP content negotiation; it is interpreted ex
 
 Events Semantics {#events-semantics}
 --------------------------------
-The SSE event stream consists of the following event types.
-Implementations MUST support these event types.
-Implementations MAY emit additional event types not defined in this specification.
-The `id` field of the Server-Sent Event MAY be supported by the implementation.
+The [=server-sent events=] stream consists of the following event types.
+Implementations MUST support these event types, but MAY emit additional event types not defined in this specification.
+The `id` field defined by the [=server-sent events=] specification MAY be supported by the implementation.
 
 : <dfn noexport>initial</dfn>
 ::  This event conveys the initial state of the query results.
-    It MUST be the first event emitted by the server upon successfully establishing the stream.
-    The data payload contains the complete result set, serialized according to the negotiated format.
+    It MUST be the first event emitted by the [=Incremental SPARQL Service=] upon successfully establishing the stream.
+    The data payload contains the complete results, serialized according to the negotiated format.
 
 : <dfn noexport>processing</dfn>
-::  This event indicates that the server is processing updates to the underlying data.
-    It serves as a heartbeat or progress indicator.
+::  This event MUST be emmited when the [=Incremental SPARQL Service=] is processing updates to the underlying data.
     The payload MAY contain a timestamp representing the latest data change being processed.
     This event does not guarantee that an `update` event will follow (e.g., if the processed changes do not affect the query result).
 
 : <dfn noexport>update</dfn>
 ::  This event conveys incremental changes to the query results since the last `initial` or `update` event.
-    The payload describes a set of additions and/or removals to the result set.
+    The payload describes the additions and/or deletions to the query results.
     The head with variable names and the optional link array SHOULD NOT be included in these events.
-    The server MUST prune deletions and additions that cancel each other out before emitting this event.
-    The server MAY emit multiple `update` events before an `up-to-date` event to batch changes.
+    The [=Incremental SPARQL Service=] MAY emit multiple `update` events before an `up-to-date` event to batch changes.
 
-NOTE: When processing updates, the deletions should be applied before additions to avoid transient inconsistencies in the result set.
+NOTE: When processing updates, the additions should be applied before deletions to avoid transient inconsistencies in the results.
 
 : <dfn noexport>up-to-date</dfn>
-::  This event signals that the client's view is consistent with the server's state at a specific point in time.
+::  This event signals that the [=Incremental SPARQL Service=] has processed all changes to the underlying data.
     It indicates that all changes known up to the included timestamp have been processed and any resulting `update` events have been emitted.
     The payload MUST include a timestamp indicating this consistency point.
 
 : <dfn noexport>error</dfn>
 ::  This event indicates a terminal failure in the stream generation.
-    After emitting this event, the server MUST close the connection.
+    After emitting this event, the [=Incremental SPARQL Service=] MUST close the connection.
     The payload MUST include an error code and a description.
-    This event is reserved for errors occurring *after* the stream has started; initial request errors MUST be handled via standard HTTP status codes.
+    This event is reserved for errors occurring *after* the stream has started; initial request errors (like SPARQL syntax errors) MUST be handled via standard HTTP status codes.
 
 Events JSON {#events-json}
 ---------------------
 
 This section defines the JSON serialization for the incremental events.
-The `event` field of the SSE message corresponds to the event type defined in [[#events-semantics]].
+The `event` field of the [=server-sent events=] message corresponds to the event type defined in [[#events-semantics]].
 The `data` field contains the JSON payload.
 
 ### `initial` Event ### {#json-initial}
@@ -200,12 +238,10 @@ Events XML {#events-xml}
 ---------------------
 
 This section defines the XML serialization for the incremental events.
-The `event` field of the SSE message corresponds to the event type defined in [[#events-semantics]].
+The `event` field of the [=server-sent events=] message corresponds to the event type defined in [[#events-semantics]].
 The `data` field contains the XML payload.
 The incremental protocol elements are defined in the namespace `http://www.w3.org/ns/sparql-incremental#`.
 Standard SPARQL results elements are used within this wrapper in the `http://www.w3.org/2005/sparql-results#` namespace.
-
-ISSUE: The `http://www.w3.org/ns/sparql-incremental#` namespace needs to be registered.
 
 ### `initial` Event ### {#xml-initial}
 
@@ -294,7 +330,7 @@ Events CSV and TSV {#events-csv-tsv}
 ---------------------
 
 This section defines the CSV and TSV serializations for the incremental events.
-The `event` field of the SSE message corresponds to the event type defined in [[#events-semantics]].
+The `event` field of the [=server-sent events=] message corresponds to the event type defined in [[#events-semantics]].
 The `data` field contains the payload formatted according to [=SPARQL Results CSV=] or [=SPARQL Results TSV=].
 For TSV, the values MUST be encoded as defined in [=SPARQL Results TSV=] (e.g., IRIs enclosed in `<>`).
 
@@ -370,7 +406,7 @@ Events RDF {#events-rdf}
 This section defines the RDF serialization for the incremental events.
 This serialization is used when the client negotiates an RDF media type (e.g., `text/turtle`, `application/trig`, `application/ld+json`).
 It is applicable only to `CONSTRUCT` and `DESCRIBE` queries, which return an RDF Graph.
-The `event` field of the SSE message corresponds to the event type defined in [[#events-semantics]].
+The `event` field of the [=server-sent events=] message corresponds to the event type defined in [[#events-semantics]].
 The `data` field contains the RDF payload serialized in the negotiated format.
 
 The incremental protocol terms are defined in the namespace `http://www.w3.org/ns/sparql-incremental#` (prefix `sip`).
@@ -389,7 +425,7 @@ data: :book1 :title "SPARQL Tutorial" .
 
 ### `processing` Event ### {#rdf-processing}
 
-The `processing` event payload contains an instance of `sip:Processing`.
+The `processing` event payload contains an instance of [sip:Processing](#Processing).
 
 <div class="example">
 ```
@@ -406,7 +442,7 @@ data:    sip:timestamp "2024-11-24T10:00:00Z"^^xsd:dateTime .
 
 The `update` event payload conveys additions and deletions.
 The additions and deletions MUST be described using standard RDF Reification.
-The `sip:Update` instance links to the reified statements via `sip:additions` and `sip:deletions`.
+The [sip:Update](#Update) instance links to the reified statements via [sip:additions](#additions) and [sip:deletions](#deletions).
 
 <div class="example">
 ```
@@ -431,7 +467,7 @@ NOTE: A future version of this specification will adopt the RDF 1.2 terminology 
 
 ### `up-to-date` Event ### {#rdf-up-to-date}
 
-The `up-to-date` event payload contains an instance of `sip:UpToDate`.
+The `up-to-date` event payload contains an instance of [sip:UpToDate](#UpToDate).
 
 <div class="example">
 ```
@@ -446,7 +482,7 @@ data:    sip:timestamp "2024-11-24T10:05:00Z"^^xsd:dateTime .
 
 ### `error` Event ### {#rdf-error}
 
-The `error` event payload contains an instance of `sip:Error`.
+The `error` event payload contains an instance of [sip:Error](#Error).
 
 <div class="example">
 ```
